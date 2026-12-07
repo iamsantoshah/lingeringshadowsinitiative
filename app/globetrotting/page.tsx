@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Compass, MapPin, Utensils, Mountain, Music, Shield, ArrowUpRight, Wind, Globe, Sparkles } from 'lucide-react';
+import { MapPin, Utensils, Mountain, Music, Shield } from 'lucide-react';
+import { WatercolorArtwork, BotanicalDivider } from '@/components/journal/WatercolorDecor';
 
 export const metadata: Metadata = {
   title: 'Globetrotting and Human Rights | The Lingering Shadows Initiative',
@@ -12,105 +12,121 @@ const DISPATCHES = [
   {
     id: 'delhi-parchaayi',
     location: 'Delhi NCR Settlements',
-    badge: 'Dispatch 01 // Field Report',
+    badge: 'Dispatch I · Field Report',
     title: 'The Parchaayi Project',
     tagline: 'Living on the Urban Periphery',
-    date: 'DELHI NCR',
+    date: 'Delhi NCR',
     coordinates: '28°36′N 77°12′E',
-    stampColor: 'text-terracotta-700 border-terracotta-600 bg-terracotta-50',
+    accent: 'border-terracotta/40',
+    pill: 'bg-terracotta-wash text-terracotta-ink border-terracotta/35',
     description:
       'Visiting temporary settlements of migrant workers and refugees on the outskirts of Delhi NCR. Documenting oral histories, running legal clinics, and tracking the human cost of arbitrary demolitions and eviction notices.',
   },
   {
     id: 'assam-tribunals',
     location: 'Barak Valley & Guwahati, Assam',
-    badge: 'Dispatch 02 // Statelessness Frontlines',
+    badge: 'Dispatch II · Statelessness Frontlines',
     title: 'The 1.9 Million Stateless Question',
     tagline: 'Before the Foreigners’ Tribunals',
-    date: 'ASSAM',
+    date: 'Assam',
     coordinates: '26°12′N 92°56′E',
-    stampColor: 'text-sage-800 border-sage-700 bg-sage-50',
+    accent: 'border-teal/40',
+    pill: 'bg-teal-wash text-teal-ink border-teal/35',
     description:
       'Traveling across the riverine plains and hill tracts of Assam. Observing proceedings before Foreigners’ Tribunals where impoverished families must produce fifty years of fragile paper trails to prove their right to exist in their own home.',
   },
   {
     id: 'geneva-csw',
-    location: 'Geneva & New York • United Nations',
-    badge: 'Dispatch 03 // Global Solidarity',
+    location: 'Geneva & New York · United Nations',
+    badge: 'Dispatch III · Global Solidarity',
     title: 'UN Commission on the Status of Women',
     tagline: 'Multilateral Feminist Advocacy',
-    date: 'GENEVA • UN CSW',
+    date: 'Geneva · UN CSW',
     coordinates: '46°12′N 06°08′E',
-    stampColor: 'text-ochre-700 border-ochre-600 bg-ochre-50',
+    accent: 'border-ochre/45',
+    pill: 'bg-ochre-wash text-ochre-ink border-ochre/40',
     description:
       'Taking grassroots testimonies from Indian detention centers directly into global multilateral chambers. Demanding that international conventions on statelessness reflect the lived realities of women displaced across South Asia.',
   },
   {
     id: 'nottingham-uk',
     location: 'University of Nottingham, England',
-    badge: 'Dispatch 04 // European Jurisprudence',
+    badge: 'Dispatch IV · European Jurisprudence',
     title: 'Human Rights Jurisprudence Exchange',
     tagline: 'Alumni Honor & Solutions',
-    date: 'NOTTINGHAM',
+    date: 'Nottingham',
     coordinates: '52°56′N 01°11′W',
-    stampColor: 'text-ink-950 border-ink-800 bg-parchment-200',
+    accent: 'border-lavender/45',
+    pill: 'bg-lavender-wash text-lavender-ink border-lavender/40',
     description:
       'Bridging cutting-edge European and international human rights jurisprudence with trial court practice in India. Honoured with the 2026 "Your Nottingham Alumni Award" for defense of displaced and refugee communities.',
   },
   {
     id: 'coimbatore-ghats',
     location: 'Coimbatore & Western Ghats, Tamil Nadu',
-    badge: 'Dispatch 05 // Cultural Hearth',
+    badge: 'Dispatch V · Cultural Hearth',
     title: 'Dravidian Heritage Walks & Mountain Treks',
     tagline: 'The Vagabond & Backpacker Ethos',
-    date: 'TAMIL NADU',
+    date: 'Tamil Nadu',
     coordinates: '11°00′N 76°57′E',
-    stampColor: 'text-terracotta-700 border-terracotta-600 bg-terracotta-50',
+    accent: 'border-sage/50',
+    pill: 'bg-sage-wash text-sage-ink border-sage/45',
     description:
       'Exploring indigenous histories, community kitchen cuisines, mountain paths, and heritage walks as exercises to explore cultures. Recharging our legal practice with the stories shared around village fires and mountain streams.',
   },
 ];
 
 const EXPERIENCES = [
-  { icon: Utensils, label: 'Cuisines', desc: 'Exploring cultural identity and community resilience through food, community hearths, and shared meals.' },
-  { icon: Mountain, label: 'Treks & Swims', desc: 'Walking the trails, riverways, and hills that communities have traversed for generations.' },
-  { icon: Music, label: 'Art & Music', desc: 'Listening to unrecorded songs, oral folk traditions, and local visual art outside gallery walls.' },
-  { icon: Shield, label: 'Heritage Walks', desc: 'Walking through Dravidian history and regional archives to understand the roots of belonging and civil liberties.' },
+  { icon: Utensils, label: 'Cuisines', desc: 'Exploring cultural identity and community resilience through food, community hearths, and shared meals.', tint: 'bg-terracotta-tint/65 border-terracotta/30', iconColor: 'text-terracotta-dark' },
+  { icon: Mountain, label: 'Treks & Swims', desc: 'Walking the trails, riverways, and hills that communities have traversed for generations.', tint: 'bg-teal-tint/65 border-teal/30', iconColor: 'text-teal-dark' },
+  { icon: Music, label: 'Art & Music', desc: 'Listening to unrecorded songs, oral folk traditions, and local visual art outside gallery walls.', tint: 'bg-lavender-tint/65 border-lavender/35', iconColor: 'text-lavender-dark' },
+  { icon: Shield, label: 'Heritage Walks', desc: 'Walking through Dravidian history and regional archives to understand the roots of belonging and civil liberties.', tint: 'bg-ochre-tint/70 border-ochre/35', iconColor: 'text-ochre-dark' },
 ];
 
 export default function GlobetrottingPage() {
   return (
-    <div className="py-16 sm:py-24 bg-parchment-100 parchment-pattern">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-        
+    <div className="py-16 sm:py-24 surface-dusty-tint">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Page Header */}
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2">
-            <span className="archival-stamp text-sage-800 border-sage-700 bg-parchment-50">
-              TRAVELOGUE // THE BACKPACKER ETHOS
-            </span>
-          </div>
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-ink-950 leading-tight">
+        <div className="max-w-3xl mx-auto text-center space-y-5">
+          <span className="inline-block px-4 py-1 rounded-full bg-teal-wash border border-teal/35 font-hand text-base text-teal-ink">
+            Travelogue · The Backpacker Ethos
+          </span>
+          <h1 className="font-serif text-4xl sm:text-6xl font-medium text-charcoal leading-tight">
             Globetrotting and Human Rights.
           </h1>
-          <p className="text-ink-800 text-lg sm:text-xl leading-relaxed font-sans max-w-2xl mx-auto">
+          <p className="text-charcoal-soft text-base sm:text-lg leading-relaxed font-sans max-w-2xl mx-auto">
             Rights have no borders, and neither do our stories. Follow our routes and read authentic dispatches from our field expeditions.
           </p>
         </div>
 
-        {/* Narrative Box from Document */}
-        <div className="rounded-3xl bg-parchment-50 border-2 border-ink-900 p-8 sm:p-14 shadow-brutalist space-y-7">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase text-terracotta-700 font-bold">
-            <Wind className="w-4 h-4" />
-            <span>THE PHILOSOPHY OF BACKPACKERS & VAGABONDS</span>
+        {/* Illustrated Travel Map */}
+        <div className="max-w-5xl mx-auto space-y-3">
+          <div className="journal-sheet rounded-2xl p-4 sm:p-6">
+            <div className="relative aspect-[16/9] w-full">
+              <WatercolorArtwork
+                theme="travel-map"
+                alt="Hand-painted vintage travel journal map"
+              />
+            </div>
           </div>
+          <p className="font-hand text-sm text-dusty-ink text-center">
+            Field journeys across Delhi NCR, Assam, Tamil Nadu, Geneva &amp; Nottingham
+          </p>
+        </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink-950">
+        {/* Narrative Philosophy */}
+        <div className="journal-sheet rounded-2xl p-7 sm:p-12 space-y-6 surface-ivory">
+          <span className="font-hand text-base text-terracotta-ink block">
+            The Philosophy of Backpackers &amp; Vagabonds
+          </span>
+
+          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-charcoal">
             Carrying stories across borders.
           </h2>
 
-          <div className="space-y-4 text-base sm:text-lg text-ink-800 leading-relaxed font-sans">
-            <p className="drop-cap">
+          <div className="space-y-4 text-base sm:text-lg text-charcoal-soft leading-relaxed font-sans">
+            <p className="journal-drop-cap">
               LSI is the story of stories it has nurtured, the voice of the voiceless, and the face of faceless non-entities that are trapped in the binaries of statehood. Carrying forward its vision of creating a global network of passionate young lawyers, practitioners, activists, storytellers, artists, and human rights advocates, the founders of LSI live the philosophy of backpackers and vagabonds.
             </p>
             <p>
@@ -118,23 +134,23 @@ export default function GlobetrottingPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-parchment-100 border border-parchment-300 space-y-2">
-            <div className="font-mono text-xs uppercase font-bold text-terracotta-700">
+          <div className="p-6 rounded-xl bg-teal-tint/70 border border-teal/30 space-y-1.5">
+            <div className="font-hand text-base text-teal-ink">
               Way Ahead
             </div>
-            <p className="text-sm text-ink-800 leading-relaxed font-sans">
+            <p className="text-sm text-charcoal-soft leading-relaxed font-sans">
               The team LSI looks forward to organising workshops and retreats in different parts of the world to offer a select few a slice of this life—living, travelling and working in true bohemian style.
             </p>
           </div>
         </div>
 
         {/* 4 Cultural Exploration Methods */}
-        <div className="space-y-8">
-          <div className="border-b border-ink-900/15 pb-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-terracotta-700 font-bold block">
-              EXPERIENTIAL IMMERSION
+        <section className="space-y-8">
+          <div className="border-b border-dusty/30 pb-4">
+            <span className="font-hand text-sm text-terracotta-ink block">
+              Experiential Immersion
             </span>
-            <h2 className="font-serif text-3xl font-bold text-ink-950 mt-1">
+            <h2 className="font-serif text-3xl font-medium text-charcoal mt-1">
               Four Modes of Cultural Inquiry
             </h2>
           </div>
@@ -145,36 +161,38 @@ export default function GlobetrottingPage() {
               return (
                 <div
                   key={idx}
-                  className="p-7 rounded-2xl bg-parchment-50 border-2 border-ink-900 shadow-brutalist space-y-3 hover:-translate-y-1 transition-transform"
+                  className={`rounded-2xl border p-6 space-y-3 hover:-translate-y-1 shadow-paper transition-transform ${exp.tint}`}
                 >
-                  <div className="p-3 rounded-xl bg-parchment-100 w-fit border border-parchment-300">
-                    <Icon className="w-5 h-5 text-terracotta-600" />
+                  <div className="p-2.5 rounded-xl bg-paper-ivory w-fit border border-paper-edge">
+                    <Icon className={`w-5 h-5 ${exp.iconColor}`} />
                   </div>
-                  <h3 className="font-serif font-bold text-xl text-ink-950">
+                  <h3 className="font-serif font-medium text-xl text-charcoal">
                     {exp.label}
                   </h3>
-                  <p className="text-xs text-ink-800 leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-charcoal-soft leading-relaxed font-sans">
                     {exp.desc}
                   </p>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
+
+        <BotanicalDivider variant="quill" />
 
         {/* Dispatches from the Field */}
-        <div className="space-y-10">
-          <div className="border-b border-ink-900/15 pb-4 flex flex-wrap items-center justify-between gap-4">
+        <section className="space-y-10">
+          <div className="border-b border-dusty/30 pb-4 flex flex-wrap items-baseline justify-between gap-4">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-sage-800 font-bold block">
-                FIELD ROUTE & WAYPOINTS
+              <span className="font-hand text-sm text-teal-ink block">
+                Field Route &amp; Waypoints
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink-950 mt-1">
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-charcoal mt-1">
                 Postcards from the Field
               </h2>
             </div>
-            <span className="font-mono text-xs text-ink-500 uppercase">
-              5 VERIFIED DISPATCH STATIONS
+            <span className="text-xs font-sans text-umber">
+              5 Field Dispatch Stations
             </span>
           </div>
 
@@ -182,41 +200,40 @@ export default function GlobetrottingPage() {
             {DISPATCHES.map((d) => (
               <div
                 key={d.id}
-                className="rounded-3xl bg-parchment-50 border-2 border-ink-900 p-8 sm:p-10 shadow-brutalist space-y-5 flex flex-col justify-between hover:-translate-y-1 transition-transform"
+                className={`bg-paper-ivory rounded-2xl border p-7 sm:p-9 space-y-5 flex flex-col justify-between hover:-translate-y-1 shadow-paper hover:shadow-paper-hover transition-all ${d.accent}`}
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-parchment-300 pb-3.5">
-                    <span className="font-mono text-xs uppercase text-terracotta-700 font-bold">
+                  <div className="flex items-center justify-between border-b border-paper-edge pb-3">
+                    <span className="font-hand text-sm text-terracotta-ink">
                       {d.badge}
                     </span>
-                    <span className={`archival-stamp ${d.stampColor} text-[10px]`}>
+                    <span className={`px-3 py-0.5 rounded-full border text-xs font-sans ${d.pill}`}>
                       {d.date}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
                       {d.title}
                     </h3>
-                    <div className="text-xs font-mono text-ink-500 mt-0.5">
-                      {d.location} • <span className="text-ink-400">({d.coordinates})</span>
+                    <div className="text-xs font-sans text-umber mt-0.5">
+                      {d.location} · <span>({d.coordinates})</span>
                     </div>
                   </div>
 
-                  <p className="text-sm text-ink-800 leading-relaxed font-sans">
+                  <p className="text-sm text-charcoal-soft leading-relaxed font-sans">
                     {d.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-parchment-300 font-mono text-xs text-terracotta-700 font-bold flex items-center justify-between">
+                <div className="pt-4 border-t border-paper-edge font-hand text-sm text-teal-ink flex items-center justify-between">
                   <span>{d.tagline}</span>
-                  <MapPin className="w-4 h-4 text-terracotta-600" />
+                  <MapPin className="w-4 h-4 text-teal-dark" />
                 </div>
               </div>
             ))}
           </div>
-        </div>
-
+        </section>
       </div>
     </div>
   );

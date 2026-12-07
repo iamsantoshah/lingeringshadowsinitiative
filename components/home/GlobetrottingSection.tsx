@@ -3,73 +3,79 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Compass, MapPin, ArrowUpRight, ChevronLeft, ChevronRight, Globe, Wind } from 'lucide-react';
+import { MapPin, ArrowUpRight, ChevronLeft, ChevronRight, Compass } from 'lucide-react';
+import { WatercolorArtwork } from '@/components/journal/WatercolorDecor';
 
 const POSTCARDS = [
   {
     id: 1,
+    roman: 'Stop I',
     location: 'Delhi NCR Settlements',
-    badge: 'Stop 01 // Urban Periphery',
+    badge: 'Urban Periphery · Field Report',
     title: 'The Parchaayi Project',
     theme: 'Migration, Statelessness & Resilience',
     coordinates: '28°36′N 77°12′E',
     excerpt:
       'Visiting temporary settlements along the city fringe. Documenting the lives of migrant laborers and refugees surviving in the shadow of skyscraper prosperity.',
-    stampDate: 'DELHI NCR',
-    stampColor: 'text-terracotta-700 border-terracotta-600 bg-terracotta-50',
     tags: ['Ground Report', 'Refugee Rights', 'Paralegal Aid'],
+    stampStyle: 'bg-terracotta-wash text-terracotta-ink border-terracotta/40',
+    accentBorder: 'border-terracotta',
   },
   {
     id: 2,
+    roman: 'Stop II',
     location: 'Assam & Barak Valley',
-    badge: 'Stop 02 // Riverine Frontlines',
+    badge: 'Riverine Frontlines · Field Notes',
     title: 'The 1.9 Million Question',
     theme: 'Tribunals, Documents & Belonging',
     coordinates: '26°12′N 92°56′E',
     excerpt:
       'Navigating riverine terrains and dusty district courts. Offering direct consultations before Foreigners’ Tribunals where an arbitrary spelling error risks decades in detention.',
-    stampDate: 'ASSAM',
-    stampColor: 'text-sage-800 border-sage-700 bg-sage-50',
     tags: ['Citizenship Law', 'Foreigners Tribunals', 'Field Research'],
+    stampStyle: 'bg-teal-wash text-teal-ink border-teal/40',
+    accentBorder: 'border-teal',
   },
   {
     id: 3,
+    roman: 'Stop III',
     location: 'Geneva & United Nations',
-    badge: 'Stop 03 // Multilateral Stage',
+    badge: 'Multilateral Stage · Testimony',
     title: 'UN Commission on the Status of Women',
     theme: 'Feminist Advocacy on the World Stage',
     coordinates: '46°12′N 06°08′E',
     excerpt:
       'Carrying the testimonies of stateless women and detained mothers straight into international multilateral assemblies, challenging global borders with lived truth.',
-    stampDate: 'GENEVA • UN CSW',
-    stampColor: 'text-ochre-700 border-ochre-600 bg-ochre-50',
     tags: ['Multilateral', 'UN CSW', 'Feminist Justice'],
+    stampStyle: 'bg-ochre-wash text-ochre-ink border-ochre/45',
+    accentBorder: 'border-ochre',
   },
   {
     id: 4,
+    roman: 'Stop IV',
     location: 'University of Nottingham, England',
-    badge: 'Stop 04 // European Academe',
+    badge: 'European Academe · Exchange',
     title: 'Human Rights Jurisprudence Exchange',
     theme: 'Developing Solutions & Alumni Honor',
     coordinates: '52°56′N 01°11′W',
     excerpt:
       'Bridging cutting-edge European and international human rights jurisprudence with trial court practice in India. Honoured with the 2026 "Your Nottingham Alumni Award".',
-    stampDate: 'NOTTINGHAM',
-    stampColor: 'text-ink-950 border-ink-800 bg-parchment-200',
     tags: ['LL.M Research', 'Strategic Litigation', 'Alumni Honor'],
+    stampStyle: 'bg-lavender-wash text-lavender-ink border-lavender/45',
+    accentBorder: 'border-lavender',
   },
   {
     id: 5,
+    roman: 'Stop V',
     location: 'Coimbatore & Western Ghats, Tamil Nadu',
-    badge: 'Stop 05 // Cultural Heart',
+    badge: 'Cultural Heart · Heritage Walks',
     title: 'Dravidian Heritage Walks & Mountain Treks',
     theme: 'The Vagabond & Backpacker Ethos',
     coordinates: '11°00′N 76°57′E',
     excerpt:
       'Living the philosophy of backpackers. Exploring indigenous knowledge, local Dravidian history, mountain treks, and regional cuisines as exercises to explore cultures.',
-    stampDate: 'TAMIL NADU',
-    stampColor: 'text-terracotta-700 border-terracotta-600 bg-terracotta-50',
     tags: ['Cuisines', 'Treks', 'Bohemian Retreat'],
+    stampStyle: 'bg-sage-wash text-sage-ink border-sage/45',
+    accentBorder: 'border-sage-dark',
   },
 ];
 
@@ -78,186 +84,191 @@ export default function GlobetrottingSection() {
   const current = POSTCARDS[currentIndex];
 
   const prev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? POSTCARDS.length - 1 : prev - 1));
+    setCurrentIndex((p) => (p === 0 ? POSTCARDS.length - 1 : p - 1));
   };
 
   const next = () => {
-    setCurrentIndex((prev) => (prev === POSTCARDS.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((p) => (p === POSTCARDS.length - 1 ? 0 : p + 1));
   };
 
   return (
-    <section className="py-20 lg:py-32 bg-parchment-100 parchment-pattern border-b border-parchment-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section className="py-20 lg:py-28 surface-dusty-tint border-b border-dusty/30 relative overflow-hidden">
+      <div className="absolute top-0 right-1/4 w-[540px] h-[380px] wash-teal pointer-events-none" aria-hidden="true" />
+      <div className="absolute bottom-10 left-10 w-[400px] h-[300px] wash-sage pointer-events-none" aria-hidden="true" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-ink-900/15 pb-8 mb-14">
-          <div className="space-y-3 max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-monumental text-sage-800 font-bold flex items-center gap-2">
-              <Compass className="w-4 h-4 text-sage-700 animate-spin-slow" />
-              <span>GLOBETROTTING AND HUMAN RIGHTS</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-dusty/30">
+          <div className="space-y-2.5 max-w-2xl">
+            <span className="font-hand text-base text-teal-ink inline-flex items-center gap-2">
+              <Compass className="w-4 h-4 text-teal-dark" />
+              <span>Chapter IV · Globetrotting &amp; Human Rights</span>
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink-950">
-              Rights have no borders, <br />
-              <span className="italic font-normal text-terracotta-700">and neither do our stories.</span>
+            <h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal leading-tight">
+              Rights have no borders,{' '}
+              <span className="italic font-normal text-teal-dark">
+                and neither do our stories.
+              </span>
             </h2>
           </div>
-          <p className="text-ink-800 text-sm sm:text-base font-sans max-w-md leading-relaxed">
+          <p className="text-charcoal-soft text-sm sm:text-base font-sans max-w-md leading-relaxed">
             We travel to listen: to carry the stories of marginalised communities across borders, and to bring what we learn back into law, art and public conversation.
           </p>
         </div>
 
-        {/* Narrative Box from Document */}
-        <div className="mb-14 p-8 sm:p-10 rounded-3xl bg-parchment-50 border-2 border-ink-900 shadow-brutalist space-y-4">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase text-terracotta-700 font-bold">
-            <Wind className="w-4 h-4" />
-            <span>THE PHILOSOPHY OF BACKPACKERS & VAGABONDS</span>
+        {/* Illustrated Travel Map Spread + Backpacker Philosophy */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/9] w-full rounded-2xl bg-paper-ivory/85 border border-dusty/35 p-3 shadow-paper">
+              <WatercolorArtwork
+                theme="travel-map"
+                alt="Hand-painted vintage travel journal map illustrating routes across Delhi, Assam, Tamil Nadu, Geneva, and Nottingham"
+              />
+            </div>
+            <p className="font-hand text-xs text-dusty-ink text-center mt-2.5">
+              Route notes · Delhi NCR · Assam · Coimbatore · Geneva · Nottingham
+            </p>
           </div>
-          <p className="font-serif italic text-lg sm:text-2xl text-ink-950 leading-relaxed">
-            &ldquo;LSI is the story of stories it has nurtured, the voice of the voiceless, and the face of faceless non-entities that are trapped in the binaries of statehood. Carrying forward its vision of creating a global network of passionate young lawyers, practitioners, activists, storytellers, artists, and human rights advocates, the founders of LSI live the philosophy of backpackers and vagabonds.&rdquo;
-          </p>
-          <div className="pt-3 border-t border-parchment-300 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink-700">
-            <span>EXPLORATION THROUGH CUISINES • TREKS • SWIMS • ART • MUSIC • HERITAGE WALKS</span>
-            <span className="text-terracotta-700 font-bold bg-terracotta-50 px-3 py-1 rounded-full border border-terracotta-200">
-              BOHEMIAN WORKSHOPS & RETREATS
+
+          <div className="lg:col-span-6 space-y-4">
+            <span className="font-hand text-sm text-terracotta-ink block">
+              The Philosophy of Backpackers &amp; Vagabonds
             </span>
+            <blockquote className="font-serif italic text-lg sm:text-xl text-charcoal leading-relaxed border-l-2 border-teal pl-5 py-1">
+              &ldquo;LSI is the story of stories it has nurtured, the voice of the voiceless, and the face of faceless non-entities that are trapped in the binaries of statehood. Carrying forward its vision of creating a global network of passionate young lawyers, practitioners, activists, storytellers, artists, and human rights advocates, the founders of LSI live the philosophy of backpackers and vagabonds.&rdquo;
+            </blockquote>
+            <p className="text-xs sm:text-sm font-sans text-charcoal-soft leading-relaxed">
+              Exploration through cuisines · treks · swims · art · music · heritage walks — bohemian workshops and retreats.
+            </p>
           </div>
         </div>
 
-        {/* Postcard Interactive Viewer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          
-          {/* Main Postcard Display (Cols 1-8) */}
-          <div className="lg:col-span-8 flex flex-col">
-            <div className="rounded-3xl bg-parchment-50 border-2 border-ink-900 p-8 sm:p-12 shadow-brutalist flex flex-col justify-between h-full relative overflow-hidden">
-              
+        {/* Interactive Travel Journal Postcard & Route Waypoints */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-8">
+            <div className="journal-sheet rounded-2xl p-7 sm:p-10 flex flex-col justify-between h-full">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.3 }}
-                  className="space-y-6"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28 }}
+                  className="space-y-5"
                 >
-                  {/* Top Bar of Postcard */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-parchment-300 pb-4">
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-terracotta-600" />
-                      <span className="font-mono text-xs font-bold text-ink-950 uppercase">
-                        {current.location}
-                      </span>
-                      <span className="font-mono text-[10px] text-ink-400">
-                        ({current.coordinates})
-                      </span>
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-edge pb-4">
+                    <div className="flex items-center gap-2 text-xs font-sans text-charcoal">
+                      <MapPin className="w-4 h-4 text-teal-dark" />
+                      <span className="font-medium">{current.location}</span>
+                      <span className="text-umber">({current.coordinates})</span>
                     </div>
-                    <span className={`archival-stamp ${current.stampColor}`}>
-                      {current.stampDate}
+                    <span className={`px-3 py-0.5 rounded-full border font-hand text-sm ${current.stampStyle}`}>
+                      {current.roman}
                     </span>
                   </div>
 
-                  {/* Body */}
-                  <div className="space-y-3">
-                    <span className="font-mono text-xs uppercase tracking-wider text-terracotta-700 font-bold">
+                  <div className="space-y-2.5">
+                    <span className="font-hand text-sm text-teal-ink block">
                       {current.badge}
                     </span>
-                    <h3 className="font-serif text-3xl sm:text-4xl font-bold text-ink-950">
+                    <h3 className="font-serif text-3xl sm:text-4xl font-medium text-charcoal">
                       {current.title}
                     </h3>
-                    <p className="font-mono text-xs text-sage-800 uppercase tracking-widest font-bold">
+                    <p className="text-xs font-sans uppercase tracking-editorial text-umber">
                       {current.theme}
                     </p>
-                    <p className="font-serif italic text-lg sm:text-xl text-ink-800 leading-relaxed border-l-2 border-terracotta-600 pl-4 py-1">
+                    <p className={`font-serif italic text-lg sm:text-xl text-charcoal leading-relaxed border-l-2 pl-4 py-1 mt-2 ${current.accentBorder}`}>
                       &ldquo;{current.excerpt}&rdquo;
                     </p>
                   </div>
 
-                  {/* Tags */}
                   <div className="flex flex-wrap gap-2 pt-2">
-                    {current.tags.map((t, tIdx) => (
+                    {current.tags.map((tag, idx) => (
                       <span
-                        key={tIdx}
-                        className="px-3 py-1 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-[10px] uppercase text-ink-700"
+                        key={idx}
+                        className="px-3 py-1 rounded-full bg-dusty-tint border border-dusty/25 text-xs font-sans text-charcoal"
                       >
-                        #{t}
+                        {tag}
                       </span>
                     ))}
                   </div>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Navigation Controls */}
-              <div className="pt-8 mt-6 border-t border-parchment-300 flex items-center justify-between">
-                <span className="font-mono text-xs text-ink-600">
-                  DISPATCH {currentIndex + 1} OF {POSTCARDS.length}
+              <div className="pt-6 mt-6 border-t border-paper-edge flex items-center justify-between">
+                <span className="font-hand text-sm text-umber">
+                  Dispatch {currentIndex + 1} of {POSTCARDS.length}
                 </span>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={prev}
-                    data-cursor="PREV"
-                    className="p-3 rounded-full bg-parchment-100 border border-ink-900 hover:bg-ink-950 hover:text-parchment-50 transition-colors shadow-sm"
+                    className="p-2.5 rounded-full bg-paper-parchment border border-paper-deep hover:border-teal text-charcoal transition-colors"
                     aria-label="Previous dispatch"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     onClick={next}
-                    data-cursor="NEXT"
-                    className="p-3 rounded-full bg-parchment-100 border border-ink-900 hover:bg-ink-950 hover:text-parchment-50 transition-colors shadow-sm"
+                    className="p-2.5 rounded-full bg-paper-parchment border border-paper-deep hover:border-teal text-charcoal transition-colors"
                     aria-label="Next dispatch"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
-
             </div>
           </div>
 
-          {/* Postcard Stops Selector List (Cols 9-12) */}
-          <div className="lg:col-span-4 space-y-3 flex flex-col justify-between">
-            <div className="space-y-2.5">
-              <span className="font-mono text-xs uppercase tracking-widest text-ink-500 block mb-2 font-bold">
-                SELECT ROUTE WAYPOINT:
+          {/* Waypoints Index */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <span className="font-hand text-sm text-dusty-ink block mb-2">
+                Select route waypoint
               </span>
-              {POSTCARDS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  onClick={() => setCurrentIndex(idx)}
-                  data-cursor="SELECT"
-                  className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between ${
-                    currentIndex === idx
-                      ? 'bg-ink-950 text-parchment-50 border-ink-950 shadow-md translate-x-1.5'
-                      : 'bg-parchment-50 text-ink-900 border-parchment-300 hover:border-ink-900/40 hover:bg-parchment-200'
-                  }`}
-                >
-                  <div>
-                    <div className={`font-mono text-[10px] uppercase font-bold ${currentIndex === idx ? 'text-terracotta-400' : 'text-terracotta-600'}`}>
-                      STOP 0{idx + 1} • {item.stampDate}
+              {POSTCARDS.map((item, idx) => {
+                const isSelected = currentIndex === idx;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setCurrentIndex(idx)}
+                    className={`w-full text-left px-4 py-3.5 rounded-xl border transition-all flex items-center justify-between ${
+                      isSelected
+                        ? 'bg-paper-ivory border-teal shadow-paper'
+                        : 'bg-paper-ivory/65 border-dusty/25 hover:bg-paper-ivory hover:border-teal/50'
+                    }`}
+                  >
+                    <div>
+                      <span
+                        className={`font-hand text-xs block ${
+                          isSelected ? 'text-teal-ink' : 'text-umber'
+                        }`}
+                      >
+                        {item.roman}
+                      </span>
+                      <span className="font-serif text-base font-medium text-charcoal">
+                        {item.location}
+                      </span>
                     </div>
-                    <div className="font-serif font-bold text-base mt-0.5">
-                      {item.location}
-                    </div>
-                  </div>
-                  <ArrowUpRight className={`w-4 h-4 ${currentIndex === idx ? 'text-terracotta-400' : 'text-ink-400'}`} />
-                </button>
-              ))}
+                    <ArrowUpRight
+                      className={`w-4 h-4 ${
+                        isSelected ? 'text-teal-dark' : 'text-umber/60'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="pt-4">
-              <Link
-                href="/globetrotting"
-                data-cursor="EXPLORE"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border-2 border-ink-900 bg-parchment-50 hover:bg-ink-950 hover:text-parchment-50 font-mono text-xs uppercase tracking-wider transition-all shadow-sm group"
-              >
-                <span>Read Full Travelogue Page</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </Link>
-            </div>
+            <Link
+              href="/globetrotting"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-teal-dark hover:bg-teal-ink text-paper-ivory text-xs font-sans font-medium tracking-wide transition-colors shadow-sm"
+            >
+              <span>Read Full Travelogue Page</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
-
         </div>
-
       </div>
     </section>
   );

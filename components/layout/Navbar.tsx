@@ -4,46 +4,50 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu, X, MessageCircle, Clock, Shield } from 'lucide-react';
+import { ArrowUpRight, BookOpen, X, MessageCircle } from 'lucide-react';
+import { BotanicalDivider } from '@/components/journal/WatercolorDecor';
 
 const NAV_LINKS = [
-  { name: 'About', href: '/about', num: '01' },
-  { name: 'Our Stories', href: '/stories', num: '02' },
-  { name: 'Team & Founders', href: '/team', num: '03' },
-  { name: 'Globetrotting', href: '/globetrotting', num: '04' },
-  { name: 'Other Spaces', href: '/spaces', num: '05' },
+  {
+    name: 'About',
+    href: '/about',
+    roman: 'I',
+    note: 'Origins, Chamber.MU & strategic mandate',
+  },
+  {
+    name: 'Our Stories',
+    href: '/stories',
+    roman: 'II',
+    note: 'Case dockets, ground reports & parables',
+  },
+  {
+    name: 'Team & Founders',
+    href: '/team',
+    roman: 'III',
+    note: 'Advocates, researchers & creative portfolios',
+  },
+  {
+    name: 'Globetrotting',
+    href: '/globetrotting',
+    roman: 'IV',
+    note: 'Field dispatches & the backpacker ethos',
+  },
+  {
+    name: 'Other Spaces',
+    href: '/spaces',
+    roman: 'V',
+    note: 'Young Lawyers Network, Diary, Rising Peacock & Virtuosity Legal',
+  },
 ];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [currentTime, setCurrentTime] = useState('');
+  const [indexOpen, setIndexOpen] = useState(false);
   const pathname = usePathname();
   const whatsappUrl =
     'https://wa.me/918860799513?text=Hello%20Lingering%20Shadows%20Initiative%2C%20I%20would%20like%20to%20connect.';
 
   useEffect(() => {
-    const updateTime = () => {
-      try {
-        const now = new Date();
-        const istTime = now.toLocaleTimeString('en-US', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        });
-        setCurrentTime(istTime);
-      } catch {
-        setCurrentTime('02:20 IST');
-      }
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    if (menuOpen) {
+    if (indexOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
@@ -51,231 +55,265 @@ export default function Navbar() {
     return () => {
       document.body.style.overflow = 'unset';
     };
-  }, [menuOpen]);
+  }, [indexOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIndexOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
     <>
-      {/* Editorial Masthead Top Strip */}
-      <div className="bg-ink-950 text-parchment-300 text-[10px] font-mono tracking-widest uppercase border-b border-ink-800/80 px-4 sm:px-6 lg:px-8 py-2 hidden md:flex items-center justify-between z-50 relative">
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-2 text-terracotta-400 font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-terracotta-500 animate-ping" />
-            LSI TRUST • REG. 2022
-          </span>
-          <span className="text-ink-700">/</span>
-          <span className="text-parchment-400">
-            STRATEGIC CONSTITUTIONAL ADVOCACY & FRONTLINE ART
-          </span>
-        </div>
-        
-        <div className="flex items-center gap-4 text-ink-400">
-          <span className="text-parchment-300 flex items-center gap-1.5">
-            <Clock className="w-3 h-3 text-terracotta-400" />
-            <span>IST: {currentTime || '02:20:00'}</span>
-          </span>
-          <span className="text-ink-700">/</span>
-          <span className="text-ochre-400 font-bold">1,500 FAMILIES DEFENDED</span>
-          <span className="text-ink-700">/</span>
-          <span className="text-parchment-300">DELHI • COIMBATORE • ASSAM</span>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-parchment-50/92 backdrop-blur-md border-b border-parchment-300/80 transition-all">
+      <header className="sticky top-0 z-40 bg-paper-ivory/92 backdrop-blur-md border-b border-paper-edge/80 transition-colors print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
-            
-            {/* Logo and Identity */}
-            <Link href="/" className="flex items-center gap-3.5 group" data-cursor="HOME">
-              <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-ink-900 bg-parchment-100 p-1 shadow-sm transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3">
+            {/* Logo & Organizational Identity */}
+            <Link href="/" className="flex items-center gap-3.5 group">
+              <div className="relative w-11 h-11 rounded-full overflow-hidden border border-umber/30 bg-paper-parchment p-1 shadow-sm transition-transform duration-500 group-hover:scale-105">
                 <Image
                   src="/logos/lsi.svg"
                   alt="The Lingering Shadows Initiative Emblem"
                   width={42}
                   height={42}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain mix-blend-multiply"
                   priority
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink-950 leading-tight group-hover:text-terracotta-600 transition-colors">
+                <span className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-charcoal leading-tight group-hover:text-terracotta-dark transition-colors">
                   The Lingering Shadows
                 </span>
-                <div className="flex items-center gap-2">
-                  <span className="text-[9px] tracking-[0.28em] uppercase font-mono font-bold text-terracotta-700">
-                    INITIATIVE • TRUST
-                  </span>
-                  <span className="w-1 h-1 rounded-full bg-ink-400 hidden sm:inline" />
-                  <span className="text-[9px] tracking-wider uppercase font-mono text-ink-500 hidden sm:inline">
-                    EST. 2022
-                  </span>
-                </div>
+                <span className="font-hand text-xs text-umber leading-none mt-0.5">
+                  Initiative · a registered trust, est. 2022
+                </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {/* Minimal Desktop Literary Navigation */}
+            <nav className="hidden lg:flex items-center gap-6" aria-label="Primary navigation">
               {NAV_LINKS.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive =
+                  pathname === link.href ||
+                  (link.href !== '/' && pathname?.startsWith(link.href + '/'));
                 return (
                   <Link
                     key={link.name}
                     href={link.href}
-                    data-cursor="GOTO"
-                    className={`group relative px-3.5 py-2 text-xs font-mono tracking-wider uppercase transition-all rounded-md ${
+                    className={`relative py-1.5 text-sm font-sans transition-colors group ${
                       isActive
-                        ? 'text-terracotta-600 font-bold bg-parchment-200/50'
-                        : 'text-ink-700 hover:text-ink-950 hover:bg-parchment-200/60'
+                        ? 'text-terracotta-ink font-medium'
+                        : 'text-charcoal-soft hover:text-charcoal'
                     }`}
                   >
-                    <span className="text-[9px] text-terracotta-500 mr-1.5 opacity-60 group-hover:opacity-100 font-mono">
-                      [{link.num}]
+                    <span className="font-hand text-xs text-terracotta-dark/80 mr-1.5">
+                      {link.roman}.
                     </span>
                     <span>{link.name}</span>
-                    {isActive && (
-                      <span className="absolute bottom-0 left-3.5 right-3.5 h-0.5 bg-terracotta-600 rounded-full" />
-                    )}
+                    <span
+                      className={`absolute left-0 bottom-0 h-[1.5px] bg-terracotta transition-all duration-300 ${
+                        isActive ? 'w-full opacity-90' : 'w-0 group-hover:w-full opacity-60'
+                      }`}
+                    />
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Desktop Actions */}
-            <div className="hidden sm:flex items-center gap-3">
+            {/* Right Actions + Expandable Journal Index */}
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <Link
                 href="/contact"
-                data-cursor="CONTACT"
-                className={`px-4 py-2 font-mono text-xs uppercase tracking-wider rounded-full border transition-all ${
+                className={`hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-sans font-medium border transition-colors ${
                   pathname === '/contact'
-                    ? 'bg-ink-950 text-parchment-50 border-ink-950 shadow-sm'
-                    : 'text-ink-900 border-ink-900/30 hover:border-ink-900 hover:bg-parchment-200'
+                    ? 'bg-charcoal text-paper-ivory border-charcoal'
+                    : 'text-charcoal border-umber/35 hover:border-terracotta-dark hover:bg-paper-parchment/70'
                 }`}
               >
                 Write to Us
               </Link>
-              
+
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cursor="WHATSAPP"
-                className="inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs uppercase tracking-wider text-parchment-50 bg-terracotta-600 hover:bg-terracotta-700 rounded-full shadow-sm hover:shadow-glow-terracotta transition-all active:scale-95 group"
+                className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-sans font-medium bg-terracotta-dark hover:bg-terracotta-ink text-paper-ivory transition-colors shadow-sm"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>Community</span>
-                <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
+
+              <button
+                onClick={() => setIndexOpen(!indexOpen)}
+                aria-expanded={indexOpen}
+                aria-label="Toggle journal index"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-umber/35 bg-paper-parchment/60 hover:bg-paper-parchment text-charcoal text-xs font-sans font-medium transition-colors"
+              >
+                {indexOpen ? (
+                  <X className="w-4 h-4 text-terracotta-dark" />
+                ) : (
+                  <BookOpen className="w-4 h-4 text-terracotta-dark" />
+                )}
+                <span className="hidden sm:inline">Journal Index</span>
+              </button>
             </div>
-
-            {/* Mobile/Tablet Menu Button - strictly hidden on desktop (lg:hidden) */}
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="lg:hidden p-2.5 rounded-full border border-ink-900/30 hover:border-ink-900 hover:bg-parchment-200 text-ink-950 transition-colors"
-              aria-label="Toggle navigation menu"
-            >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-
           </div>
         </div>
       </header>
 
-      {/* Fullscreen High-Contrast Parchment Mobile/Tablet Drawer */}
-      {menuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-parchment-50/98 backdrop-blur-2xl text-ink-950 flex flex-col justify-between p-6 sm:p-10 animate-fade-in overflow-y-auto">
-          {/* Drawer Header */}
-          <div className="flex items-center justify-between border-b border-parchment-300 pb-5">
+      {/* Expandable Vintage Journal Table of Contents Overlay */}
+      {indexOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-paper-parchment/98 backdrop-blur-lg text-charcoal flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-y-auto animate-fade-in surface-parchment"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Journal Index"
+        >
+          {/* Top Bar */}
+          <div className="max-w-6xl w-full mx-auto flex items-center justify-between border-b border-paper-deep pb-5">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full overflow-hidden border border-ink-900 bg-parchment-100 p-0.5">
+              <div className="w-9 h-9 rounded-full overflow-hidden border border-umber/30 bg-paper-ivory p-0.5">
                 <Image
                   src="/logos/lsi.svg"
                   alt="LSI"
-                  width={32}
-                  height={32}
-                  className="w-full h-full object-contain"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-contain mix-blend-multiply"
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="font-serif font-bold text-base text-ink-950 leading-tight">
-                  The Lingering Shadows
+              <div>
+                <span className="font-serif font-semibold text-lg text-charcoal block leading-none">
+                  The Lingering Shadows Initiative
                 </span>
-                <span className="text-[9px] font-mono tracking-widest text-terracotta-700 uppercase font-bold">
-                  INITIATIVE • TRUST
+                <span className="font-hand text-xs text-umber">
+                  Table of Contents · Journal Index
                 </span>
               </div>
             </div>
 
             <button
-              onClick={() => setMenuOpen(false)}
-              className="p-2.5 rounded-full bg-parchment-200 hover:bg-ink-950 hover:text-parchment-50 text-ink-950 border border-ink-900/20 transition-colors"
-              aria-label="Close menu"
+              onClick={() => setIndexOpen(false)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-paper-ivory hover:bg-paper-aged text-charcoal border border-umber/30 text-xs font-sans transition-colors"
+              aria-label="Close journal index"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
+              <span>Close Index</span>
             </button>
           </div>
 
-          {/* Drawer Body */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-auto py-8">
-            <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-ink-500 block mb-2 font-bold">
-                INDEX OF SECTIONS
+          {/* Index Chapters + Margin Epigraph */}
+          <div className="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 my-auto py-8 items-start">
+            <div className="lg:col-span-7 space-y-2">
+              <span className="font-hand text-base text-terracotta-ink block mb-3">
+                Index of Pages &amp; Chapters
               </span>
-              {NAV_LINKS.map((link) => (
-                <div key={link.name} className="overflow-hidden">
-                  <Link
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="group flex items-baseline gap-3 py-2.5 border-b border-parchment-300 hover:border-terracotta-600 transition-colors"
-                  >
-                    <span className="font-mono text-xs text-terracotta-600 font-bold">[{link.num}]</span>
-                    <span className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 group-hover:text-terracotta-700 transition-colors">
-                      {link.name}
+
+              <Link
+                href="/"
+                onClick={() => setIndexOpen(false)}
+                className="group flex items-baseline justify-between gap-4 py-3 border-b border-paper-deep/70 hover:border-terracotta transition-colors"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="font-hand text-sm text-terracotta-dark w-7">0.</span>
+                  <div>
+                    <span className="font-serif text-2xl sm:text-3xl font-medium text-charcoal group-hover:text-terracotta-dark transition-colors">
+                      Opening Folio
                     </span>
-                    <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 text-terracotta-700 transition-opacity ml-auto" />
-                  </Link>
+                    <span className="block font-hand text-xs text-umber mt-0.5">
+                      Where the lingering shadows meet the light
+                    </span>
+                  </div>
                 </div>
+                <ArrowUpRight className="w-4 h-4 text-umber group-hover:text-terracotta-dark transition-colors shrink-0" />
+              </Link>
+
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIndexOpen(false)}
+                  className="group flex items-baseline justify-between gap-4 py-3 border-b border-paper-deep/70 hover:border-terracotta transition-colors"
+                >
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-hand text-sm text-terracotta-dark w-7">
+                      {link.roman}.
+                    </span>
+                    <div>
+                      <span className="font-serif text-2xl sm:text-3xl font-medium text-charcoal group-hover:text-terracotta-dark transition-colors">
+                        {link.name}
+                      </span>
+                      <span className="block font-hand text-xs text-umber mt-0.5">
+                        {link.note}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-umber group-hover:text-terracotta-dark transition-colors shrink-0" />
+                </Link>
               ))}
+
+              <Link
+                href="/contact"
+                onClick={() => setIndexOpen(false)}
+                className="group flex items-baseline justify-between gap-4 py-3 border-b border-paper-deep/70 hover:border-terracotta transition-colors"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="font-hand text-sm text-terracotta-dark w-7">VI.</span>
+                  <div>
+                    <span className="font-serif text-2xl sm:text-3xl font-medium text-charcoal group-hover:text-terracotta-dark transition-colors">
+                      Write to Us
+                    </span>
+                    <span className="block font-hand text-xs text-umber mt-0.5">
+                      Direct confidential correspondence &amp; WhatsApp desk
+                    </span>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-umber group-hover:text-terracotta-dark transition-colors shrink-0" />
+              </Link>
             </div>
 
-            {/* Quick Actions & Credo Box */}
-            <div className="flex flex-col justify-between p-6 rounded-2xl bg-parchment-100 border-2 border-ink-900 shadow-brutalist space-y-6">
+            {/* Right Folio Note */}
+            <div className="lg:col-span-5 p-7 sm:p-9 rounded-2xl bg-paper-ivory border border-paper-edge shadow-paper space-y-6">
               <div className="space-y-3">
-                <span className="archival-stamp text-terracotta-700 bg-parchment-50 border-terracotta-600 text-[10px]">
-                  A TRUST • EST. 2022
+                <span className="font-hand text-sm text-sage-ink block">
+                  A note from the margins —
                 </span>
-                <p className="font-serif italic text-base sm:text-lg text-ink-950 leading-relaxed">
+                <p className="font-serif italic text-xl sm:text-2xl text-charcoal leading-relaxed">
                   &ldquo;Through LSI, we record, build, narrate and live stories… stories that are often overlooked… stories that defy social norms… stories that make us uncomfortable.&rdquo;
                 </p>
-                <p className="font-mono text-xs text-ink-600">
-                  Founders: Adv. Ujjaini Chatterji & Adv. Mayurapriyan Thangavel
+                <p className="text-xs font-sans text-umber">
+                  Co-Founders: Adv. Ujjaini Chatterji &amp; Adv. Mayurapriyan Thangavel
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-parchment-300 flex flex-col sm:flex-row gap-3">
+              <BotanicalDivider variant="olive" />
+
+              <div className="space-y-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-parchment-50 font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2 shadow-sm font-bold"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-terracotta-dark hover:bg-terracotta-ink text-paper-ivory text-xs font-sans font-medium tracking-wide transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Join WhatsApp</span>
+                  <span>Join our Community on WhatsApp</span>
                 </a>
                 <Link
                   href="/contact"
-                  onClick={() => setMenuOpen(false)}
-                  className="px-5 py-3 rounded-full border-2 border-ink-900 text-ink-950 hover:bg-ink-950 hover:text-parchment-50 font-mono text-xs uppercase tracking-wider transition-colors text-center font-bold"
+                  onClick={() => setIndexOpen(false)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-umber/40 text-charcoal hover:bg-paper-parchment text-xs font-sans font-medium transition-colors"
                 >
-                  Write to Us
+                  <span>Write to Us Directly</span>
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Drawer Footer */}
-          <div className="flex flex-wrap items-center justify-between text-xs font-mono text-ink-600 border-t border-parchment-300 pt-4">
-            <span className="font-bold text-terracotta-700">CHAMBER.MU AFFILIATE</span>
-            <span>NEW DELHI • COIMBATORE • ASSAM</span>
+          {/* Footer Note inside Index */}
+          <div className="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-sans text-umber border-t border-paper-deep pt-4">
+            <span>The eccentric soul of Chamber.MU · Registered Trust (2022)</span>
+            <span>New Delhi · Coimbatore · Assam</span>
           </div>
         </div>
       )}

@@ -1,10 +1,32 @@
 import type { Metadata } from 'next';
+import { Alegreya, Kalam, DM_Sans } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import CustomCursor from '@/components/creative/CustomCursor';
 import AmbientSoundEngine from '@/components/creative/AmbientSoundEngine';
-import InteractiveCanvasNebula from '@/components/creative/InteractiveCanvasNebula';
+
+const alegreya = Alegreya({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-alegreya',
+  display: 'swap',
+});
+
+const kalam = Kalam({
+  subsets: ['latin'],
+  weight: ['300', '400', '700'],
+  variable: '--font-kalam',
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://lingeringshadowsinitiative.com'),
@@ -41,27 +63,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col font-sans bg-parchment-100 text-ink-950 selection:bg-terracotta-600 selection:text-parchment-50 antialiased relative">
-        {/* Filmic Grain Noise Layer */}
-        <div className="film-grain" />
+    <html lang="en" className={`${alegreya.variable} ${kalam.variable} ${dmSans.variable}`}>
+      <body className="min-h-screen flex flex-col font-sans bg-paper-parchment text-charcoal antialiased relative">
+        {/* Subtle Handmade Cotton-Paper Grain Overlay */}
+        <div className="cotton-paper-overlay" aria-hidden="true" />
 
-        {/* Ambient Canvas Physics Particle Field */}
-        <InteractiveCanvasNebula />
-
-        {/* Magnetic Custom Cursor */}
-        <CustomCursor />
-
-        {/* Web Audio Ambient Atmosphere Controller */}
+        {/* Optional Gentle Ambient Audio Toggle */}
         <AmbientSoundEngine />
 
-        {/* Sticky Avant-Garde Navigation */}
+        {/* Minimal Literary Journal Header & Expandable Index */}
         <Navbar />
 
-        {/* Main Content Area */}
+        {/* Main Journal Content */}
         <main className="flex-grow relative z-10">{children}</main>
 
-        {/* Monolithic Editorial Footer */}
+        {/* Literary Colophon Footer */}
         <Footer />
       </body>
     </html>

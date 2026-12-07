@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, MessageCircle, Mail, MapPin, Phone, ArrowUp } from 'lucide-react';
 import { LinkedinIcon, InstagramIcon, XIcon } from '@/components/icons/SocialIcons';
+import { BotanicalDivider } from '@/components/journal/WatercolorDecor';
 
 export default function Footer() {
   const whatsappUrl =
@@ -14,93 +15,64 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-ink-950 text-parchment-200 border-t-2 border-ink-900 relative overflow-hidden">
-      
-      {/* Avant-Garde Kinetic Marquee Banner */}
-      <div className="border-b border-ink-800/80 py-5 overflow-hidden select-none bg-ink-900/40">
-        <div className="flex whitespace-nowrap animate-marquee gap-8 items-center text-parchment-300 font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight opacity-40">
-          <span>THE LINGERING SHADOWS INITIATIVE</span>
-          <span className="text-terracotta-500 font-sans text-sm">✦</span>
-          <span className="italic font-light">WHERE SHADOWS MEET THE LIGHT</span>
-          <span className="text-terracotta-500 font-sans text-sm">✦</span>
-          <span>STORIES THAT DEFY SOCIAL NORMS</span>
-          <span className="text-terracotta-500 font-sans text-sm">✦</span>
-          <span>STRATEGIC CONSTITUTIONAL LITIGATION</span>
-          <span className="text-terracotta-500 font-sans text-sm">✦</span>
-          <span>THE LINGERING SHADOWS INITIATIVE</span>
-          <span className="text-terracotta-500 font-sans text-sm">✦</span>
-        </div>
-      </div>
-
-      {/* Main Colophon Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        
-        {/* Editorial Pull Statement with Redaction Hover Effect */}
-        <div className="border-b border-ink-800/80 pb-12 mb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8 space-y-4">
-              <span className="archival-stamp text-terracotta-400 border-terracotta-500 bg-ink-900 text-[10px]">
-                THE LSI CREED // 2022 - PRESENT
-              </span>
-              <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-parchment-50 leading-tight">
-                &ldquo;Every person is a best-seller with an unwritten story waiting to be{' '}
-                <span className="redacted-bar text-parchment-100" title="Hover to reveal">
-                  honoured & defended
-                </span>
-                .&rdquo;
-              </h3>
-            </div>
-            
-            <div className="lg:col-span-4 flex lg:justify-end">
-              <button
-                onClick={scrollToTop}
-                data-cursor="TOP"
-                aria-label="Scroll back to top"
-                className="group inline-flex items-center gap-3 px-5 py-3 rounded-full border border-ink-800 bg-ink-900/60 hover:bg-terracotta-600 hover:text-parchment-50 text-parchment-300 font-mono text-xs uppercase tracking-widest transition-all"
-              >
-                <span>Return to Summit</span>
-                <ArrowUp className="w-4 h-4 group-hover:-translate-y-1 transition-transform" />
-              </button>
-            </div>
+    <footer className="bg-paper-aged text-charcoal border-t border-paper-deep relative overflow-hidden surface-aged">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        {/* Top Colophon Header */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-10 border-b border-paper-deep">
+          <div className="space-y-1.5">
+            <span className="font-hand text-sm text-terracotta-ink block">
+              Colophon &amp; Registry
+            </span>
+            <p className="font-serif italic text-xl sm:text-2xl text-charcoal">
+              Where the lingering shadows meet the light.
+            </p>
           </div>
+
+          <button
+            onClick={scrollToTop}
+            aria-label="Scroll back to top"
+            className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-umber/35 bg-paper-ivory hover:bg-paper-parchment text-charcoal text-xs font-sans font-medium transition-colors shadow-sm"
+          >
+            <span>Return to Opening Page</span>
+            <ArrowUp className="w-3.5 h-3.5 text-terracotta-dark group-hover:-translate-y-0.5 transition-transform" />
+          </button>
         </div>
 
-        {/* 4-Column Architectural Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
-          
-          {/* Column 1: Brand & Collective Identity (Cols 1-5) */}
-          <div className="lg:col-span-5 space-y-6">
+        {/* 3-Column Editorial Colophon */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 py-12">
+          {/* Column 1: Identity & Socials */}
+          <div className="lg:col-span-5 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3.5 group">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-parchment-300 bg-parchment-50 p-1 transition-transform group-hover:scale-105 group-hover:rotate-6">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden border border-umber/30 bg-paper-ivory p-1 transition-transform group-hover:scale-105">
                 <Image
                   src="/logos/lsi.svg"
                   alt="The Lingering Shadows Initiative"
                   width={44}
                   height={44}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain mix-blend-multiply"
                 />
               </div>
               <div>
-                <span className="font-serif text-2xl font-bold tracking-tight text-parchment-50 block leading-tight group-hover:text-terracotta-400 transition-colors">
+                <span className="font-serif text-2xl font-semibold tracking-tight text-charcoal block leading-tight group-hover:text-terracotta-dark transition-colors">
                   The Lingering Shadows
                 </span>
-                <span className="text-[10px] tracking-[0.25em] uppercase font-mono font-bold text-terracotta-400">
-                  INITIATIVE • A REGISTERED TRUST
+                <span className="font-hand text-xs text-umber">
+                  Initiative · A Registered Trust, est. 2022
                 </span>
               </div>
             </Link>
 
-            <p className="text-parchment-300 text-sm leading-relaxed max-w-md font-sans">
+            <p className="text-charcoal-soft text-sm leading-relaxed max-w-md font-sans">
               Frontline constitutional human rights collective defending refugees, stateless communities, and the marginalized through courtroom litigation, live bilingual theatre, investigative journalism, and folklore art.
             </p>
 
             {/* Social Channels */}
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-2.5 pt-1">
               <a
                 href="https://www.linkedin.com/company/the-lingering-shadows-initiative/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-ink-900 hover:bg-terracotta-600 flex items-center justify-center text-parchment-200 transition-all border border-ink-800 hover:scale-105"
+                className="w-9 h-9 rounded-full bg-paper-ivory hover:bg-terracotta-dark hover:text-paper-ivory flex items-center justify-center text-charcoal transition-colors border border-paper-deep"
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon className="w-4 h-4" />
@@ -109,7 +81,7 @@ export default function Footer() {
                 href="https://www.instagram.com/thelsiproject?gwpx=dDdjejY4dnEyNm04"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-ink-900 hover:bg-terracotta-600 flex items-center justify-center text-parchment-200 transition-all border border-ink-800 hover:scale-105"
+                className="w-9 h-9 rounded-full bg-paper-ivory hover:bg-terracotta-dark hover:text-paper-ivory flex items-center justify-center text-charcoal transition-colors border border-paper-deep"
                 aria-label="Instagram"
               >
                 <InstagramIcon className="w-4 h-4" />
@@ -118,7 +90,7 @@ export default function Footer() {
                 href="https://x.com/thelsiproject?s=11"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-ink-900 hover:bg-terracotta-600 flex items-center justify-center text-parchment-200 transition-all border border-ink-800 hover:scale-105"
+                className="w-9 h-9 rounded-full bg-paper-ivory hover:bg-terracotta-dark hover:text-paper-ivory flex items-center justify-center text-charcoal transition-colors border border-paper-deep"
                 aria-label="X (Twitter)"
               >
                 <XIcon className="w-3.5 h-3.5" />
@@ -127,7 +99,7 @@ export default function Footer() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-ink-900 hover:bg-terracotta-600 flex items-center justify-center text-parchment-200 transition-all border border-ink-800 hover:scale-105"
+                className="w-9 h-9 rounded-full bg-paper-ivory hover:bg-terracotta-dark hover:text-paper-ivory flex items-center justify-center text-charcoal transition-colors border border-paper-deep"
                 aria-label="WhatsApp"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -135,75 +107,80 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Index Registry (Cols 6-8) */}
+          {/* Column 2: Journal Index */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-parchment-400 font-bold flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-terracotta-500" />
-              <span>COLLECTION INDEX</span>
+            <h4 className="font-hand text-base text-terracotta-ink">
+              Journal Sections
             </h4>
             <ul className="space-y-2.5 text-sm font-sans">
               <li>
-                <Link href="/about" className="text-parchment-300 hover:text-terracotta-400 transition-colors flex items-center gap-1.5">
-                  <span className="font-mono text-[10px] text-terracotta-500">[01]</span>
-                  <span>About Us & Mandate</span>
+                <Link href="/about" className="text-charcoal-soft hover:text-terracotta-ink transition-colors inline-flex items-baseline gap-2">
+                  <span className="font-hand text-xs text-terracotta-dark">I.</span>
+                  <span>About Us &amp; Mandate</span>
                 </Link>
               </li>
               <li>
-                <Link href="/stories" className="text-parchment-300 hover:text-terracotta-400 transition-colors flex items-center gap-1.5">
-                  <span className="font-mono text-[10px] text-terracotta-500">[02]</span>
-                  <span>Stories & Case Docket</span>
+                <Link href="/stories" className="text-charcoal-soft hover:text-terracotta-ink transition-colors inline-flex items-baseline gap-2">
+                  <span className="font-hand text-xs text-terracotta-dark">II.</span>
+                  <span>Stories &amp; Case Docket</span>
                 </Link>
               </li>
               <li>
-                <Link href="/team" className="text-parchment-300 hover:text-terracotta-400 transition-colors flex items-center gap-1.5">
-                  <span className="font-mono text-[10px] text-terracotta-500">[03]</span>
-                  <span>Team, Founders & Art</span>
+                <Link href="/team" className="text-charcoal-soft hover:text-terracotta-ink transition-colors inline-flex items-baseline gap-2">
+                  <span className="font-hand text-xs text-terracotta-dark">III.</span>
+                  <span>Team, Founders &amp; Art</span>
                 </Link>
               </li>
               <li>
-                <Link href="/globetrotting" className="text-parchment-300 hover:text-terracotta-400 transition-colors flex items-center gap-1.5">
-                  <span className="font-mono text-[10px] text-terracotta-500">[04]</span>
+                <Link href="/globetrotting" className="text-charcoal-soft hover:text-terracotta-ink transition-colors inline-flex items-baseline gap-2">
+                  <span className="font-hand text-xs text-terracotta-dark">IV.</span>
                   <span>Globetrotting Travelogue</span>
                 </Link>
               </li>
               <li>
-                <Link href="/spaces" className="text-parchment-300 hover:text-terracotta-400 transition-colors flex items-center gap-1.5">
-                  <span className="font-mono text-[10px] text-terracotta-500">[05]</span>
+                <Link href="/spaces" className="text-charcoal-soft hover:text-terracotta-ink transition-colors inline-flex items-baseline gap-2">
+                  <span className="font-hand text-xs text-terracotta-dark">V.</span>
                   <span>Our Other Spaces</span>
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-parchment-300 hover:text-terracotta-400 transition-colors flex items-center gap-1.5">
-                  <span className="font-mono text-[10px] text-terracotta-500">[06]</span>
+                <Link href="/contact" className="text-charcoal-soft hover:text-terracotta-ink transition-colors inline-flex items-baseline gap-2">
+                  <span className="font-hand text-xs text-terracotta-dark">VI.</span>
                   <span>Write to Us Directly</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Regional Registries & Official Bureau (Cols 9-12) */}
+          {/* Column 3: Official Registry */}
           <div className="lg:col-span-4 space-y-4">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-parchment-400 font-bold flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-sage-500" />
-              <span>OFFICIAL REGISTRY & DESK</span>
+            <h4 className="font-hand text-base text-sage-ink">
+              Registered Trust &amp; Desk
             </h4>
 
-            <div className="space-y-3 font-mono text-xs text-parchment-300">
+            <div className="space-y-3 text-xs font-sans text-charcoal-soft">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-terracotta-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-terracotta-dark shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
                   Registered Trust Office: Door No. 24, ST-6 (Chitra Nagar), Narasimhanaickenpalayam, Coimbatore, Tamil Nadu - 641017
                 </span>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-terracotta-400 shrink-0" />
-                <span>+91 88607 99513</span>
+                <Phone className="w-4 h-4 text-terracotta-dark shrink-0" />
+                <a href="tel:+918860799513" className="hover:text-charcoal transition-colors">
+                  +91 88607 99513
+                </a>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-terracotta-400 shrink-0" />
-                <span>lingeringshadowsinitiative@gmail.com</span>
+                <Mail className="w-4 h-4 text-terracotta-dark shrink-0" />
+                <a
+                  href="mailto:lingeringshadowsinitiative@gmail.com"
+                  className="hover:text-charcoal transition-colors break-all"
+                >
+                  lingeringshadowsinitiative@gmail.com
+                </a>
               </div>
             </div>
 
@@ -212,7 +189,7 @@ export default function Footer() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-parchment-50 font-mono text-xs uppercase tracking-wider transition-colors shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-terracotta-dark hover:bg-terracotta-ink text-paper-ivory text-xs font-sans font-medium tracking-wide transition-colors shadow-sm"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Join Official WhatsApp Channel</span>
@@ -220,23 +197,23 @@ export default function Footer() {
               </a>
             </div>
           </div>
-
         </div>
 
-        {/* Bottom Colophon Strip with Coordinates */}
-        <div className="mt-16 pt-8 border-t border-ink-800/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-parchment-400">
+        <BotanicalDivider variant="quill" className="my-2" />
+
+        {/* Bottom Coordinates & Copyright */}
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-sans text-umber">
           <div>
             © {new Date().getFullYear()} The Lingering Shadows Initiative — A Registered Trust.
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-[10px]">
-            <span>DELHI 28°36′N 77°12′E</span>
-            <span>•</span>
-            <span>COIMBATORE 11°00′N 76°57′E</span>
-            <span>•</span>
-            <span>ASSAM 26°12′N 92°56′E</span>
+          <div className="flex flex-wrap items-center gap-3 text-[11px]">
+            <span>Delhi 28°36′N 77°12′E</span>
+            <span>·</span>
+            <span>Coimbatore 11°00′N 76°57′E</span>
+            <span>·</span>
+            <span>Assam 26°12′N 92°56′E</span>
           </div>
         </div>
-
       </div>
     </footer>
   );

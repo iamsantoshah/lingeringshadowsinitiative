@@ -80,10 +80,8 @@ const PANEL_LAWYERS = [
     role: 'Panel Lawyer',
     image: '/images/team/mahvish-fatima.jpg',
     qualifications: 'B.A. LL.B. (Hons.)',
-    practice: 'Asylum Law & Habeas Corpus',
     tint: 'border-lavender-periwinkle/60',
     pillBg: 'bg-lavender-wash text-lavender-ink border-lavender-periwinkle/50',
-    roleColor: 'text-lavender-ink',
     bio: 'Advocate practicing across trial courts, High Courts, and the Supreme Court of India, focusing on statelessness, refugees, asylum law, and habeas corpus petitions challenging arbitrary detention. Co-founder of Virtuosity Legal.',
   },
   {
@@ -91,10 +89,8 @@ const PANEL_LAWYERS = [
     role: 'Panel Lawyer',
     image: '/images/team/izeen-fatima.jpg',
     qualifications: 'B.A. (Hons.) (Psychology), LL.B.',
-    practice: 'Forensic Law & Gender Justice (SGBV)',
     tint: 'border-blush/75',
     pillBg: 'bg-blush-wash text-blush-ink border-blush/70',
-    roleColor: 'text-blush-ink',
     bio: 'Advocate bringing an interdisciplinary background in legal practice, forensic psychology, and child protection to LSI. Focuses on gender justice (SGBV), detention conditions, and psychosocial legal aid.',
   },
   {
@@ -102,10 +98,8 @@ const PANEL_LAWYERS = [
     role: 'Panel Lawyer',
     image: '/images/team/tanzeel-islam-khan.jpg',
     qualifications: 'B.A. LL.B. (Hons.)',
-    practice: 'Tech Governance & Administrative Accountability',
     tint: 'border-dusty/75',
     pillBg: 'bg-dusty-wash text-dusty-ink border-dusty/65',
-    roleColor: 'text-dusty-ink',
     bio: 'Advocate working at the intersection of constitutional law, technology governance, and administrative accountability. Co-founder of Virtuosity Legal and frequent columnist for LiveLaw.',
   },
   {
@@ -113,10 +107,8 @@ const PANEL_LAWYERS = [
     role: 'Legal Intern & Researcher',
     image: '/images/team/bisman-kaur.jpg',
     qualifications: 'Fourth-Year B.A. LL.B. (Hons.)',
-    practice: 'International Humanitarian Law (IHL)',
     tint: 'border-sage/75',
     pillBg: 'bg-sage-mint text-sage-ink border-sage/70',
-    roleColor: 'text-sage-ink',
     bio: 'Legal intern specialising in Refugee & Migration Law and International Humanitarian Law (IHL), conducting comparative research and case digests for Special Leave Petitions.',
   },
 ];
@@ -416,9 +408,6 @@ export default function TeamPage() {
                     </h3>
                     <p className="text-xs font-sans text-charcoal-soft font-medium">
                       {p.qualifications}
-                    </p>
-                    <p className={`text-xs font-sans font-medium ${p.roleColor}`}>
-                      {p.practice}
                     </p>
                   </div>
                 </div>

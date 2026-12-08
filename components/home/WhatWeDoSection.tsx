@@ -28,10 +28,10 @@ const PILLARS: Pillar[] = [
     title: 'Litigation',
     subtitle: 'Strategic Constitutional Litigation',
     theme: 'courthouse',
-    washClass: 'wash-terracotta',
-    panelTint: 'bg-terracotta-tint/70 border-terracotta/30',
-    accentLabel: 'text-terracotta-ink',
-    ruleBorder: 'border-terracotta/55',
+    washClass: 'wash-lavender',
+    panelTint: 'bg-paper-white border-lavender-periwinkle/55',
+    accentLabel: 'text-lavender-ink',
+    ruleBorder: 'border-lavender-periwinkle',
     lead: 'When a community’s rights are denied, the law must be made to listen.',
     description:
       'We bring carefully prepared strategic cases on behalf of disenfranchised and marginalised groups—challenging unlawful detentions, summary deportations, and defending the fundamental right to life, personal liberty, and healthcare under Article 21 and equality under Article 14.',
@@ -49,10 +49,10 @@ const PILLARS: Pillar[] = [
     title: 'Reporting',
     subtitle: 'Ground Reports & Investigative Journalism',
     theme: 'parchaayi',
-    washClass: 'wash-teal',
-    panelTint: 'bg-teal-tint/75 border-teal/30',
-    accentLabel: 'text-teal-ink',
-    ruleBorder: 'border-teal/55',
+    washClass: 'wash-sage',
+    panelTint: 'bg-paper-white border-sage/75',
+    accentLabel: 'text-sage-ink',
+    ruleBorder: 'border-sage-forest',
     lead: 'Rigorous empirical documentation capturing lived realities straight from informal settlements.',
     description:
       'We publish investigative dossiers, academic whitepapers, national media columns, and digital field blogs so history cannot claim it never knew the human reality behind bureaucratic statistics.',
@@ -71,9 +71,9 @@ const PILLARS: Pillar[] = [
     subtitle: 'Bilingual Live Theatre & Film Screenings',
     theme: 'theatre',
     washClass: 'wash-rose',
-    panelTint: 'bg-rose-tint/75 border-rose/35',
-    accentLabel: 'text-rose-ink',
-    ruleBorder: 'border-rose/60',
+    panelTint: 'bg-paper-white border-blush/85',
+    accentLabel: 'text-blush-ink',
+    ruleBorder: 'border-blush-rose',
     lead: 'Performance arts possess the unique ability to pierce bureaucratic apathy.',
     description:
       'We produce, direct, and perform live theatrical productions in English and Tamil, and curate independent documentary film screenings with audience debates, inviting viewers into empathetic communion.',
@@ -91,10 +91,10 @@ const PILLARS: Pillar[] = [
     title: 'Art',
     subtitle: 'Visual Art, Folklore & Storytelling',
     theme: 'canvas',
-    washClass: 'wash-ochre',
-    panelTint: 'bg-ochre-tint/80 border-ochre/35',
-    accentLabel: 'text-ochre-ink',
-    ruleBorder: 'border-ochre/65',
+    washClass: 'wash-peach',
+    panelTint: 'bg-paper-white border-butter/95',
+    accentLabel: 'text-peach-ink',
+    ruleBorder: 'border-butter-dark',
     lead: 'Storytelling is humanity’s oldest bridge to justice and conscience.',
     description:
       'Through world folklore, international fairy tales, visual art exhibitions, and public murals, we translate cold legal doctrines into warm, memorable parables that ignite imagination, moral clarity, and constitutional values.',
@@ -112,13 +112,13 @@ export default function WhatWeDoSection() {
   return (
     <section
       id="four-channels"
-      className="py-20 lg:py-28 surface-parchment border-b border-paper-edge relative overflow-hidden scroll-mt-16"
+      className="py-20 lg:py-28 surface-ivory border-b border-paper-edge relative overflow-hidden scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-paper-deep">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-paper-edge">
           <div className="space-y-2.5 max-w-2xl">
-            <span className="font-hand text-base text-terracotta-ink block">
+            <span className="font-hand text-base text-lavender-ink block">
               Chapter II · Four Channels of Resistance
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal">
@@ -130,25 +130,29 @@ export default function WhatWeDoSection() {
           </p>
         </div>
 
-        {/* Four Distinctly Coloured Illustrated Compositions */}
+        {/* Four Distinctly Coloured Illustrated Compositions on Crisp Textured White */}
         <div id="what-we-do" className="space-y-12 lg:space-y-16">
           {PILLARS.map((pillar, idx) => {
             const isReversed = idx % 2 === 1;
             return (
               <article
                 key={pillar.id}
-                className={`group rounded-2xl border p-6 sm:p-9 lg:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-shadow hover:shadow-paper ${pillar.panelTint}`}
+                className={`group relative rounded-2xl border p-6 sm:p-9 lg:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center shadow-paper hover:shadow-paper-hover transition-shadow overflow-hidden ${pillar.panelTint}`}
               >
+                {/* Soft Background Wash Accent */}
+                <div
+                  className={`absolute -inset-y-10 ${
+                    isReversed ? '-right-12' : '-left-12'
+                  } w-[460px] ${pillar.washClass} opacity-75 pointer-events-none`}
+                  aria-hidden="true"
+                />
+
                 {/* Illustrated Watercolor Plate */}
                 <div
-                  className={`lg:col-span-5 relative ${
+                  className={`lg:col-span-5 relative z-10 ${
                     isReversed ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
-                  <div
-                    className={`absolute inset-2 ${pillar.washClass} rounded-full pointer-events-none`}
-                    aria-hidden="true"
-                  />
                   <div className="relative aspect-[4/3] w-full max-w-md mx-auto transition-transform duration-500 group-hover:-translate-y-1">
                     <WatercolorArtwork
                       theme={pillar.theme}
@@ -159,7 +163,7 @@ export default function WhatWeDoSection() {
 
                 {/* Editorial Prose & Highlights */}
                 <div
-                  className={`lg:col-span-7 space-y-4 ${
+                  className={`lg:col-span-7 space-y-4 relative z-10 ${
                     isReversed ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
@@ -178,7 +182,9 @@ export default function WhatWeDoSection() {
                   </h3>
 
                   <p className={`font-serif italic text-lg sm:text-xl leading-relaxed ${pillar.accentLabel}`}>
-                    &ldquo;{pillar.lead}&rdquo;
+                    &ldquo;
+                    {pillar.lead}
+                    &rdquo;
                   </p>
 
                   <p className="text-sm sm:text-base text-charcoal-soft leading-relaxed font-sans">
@@ -186,8 +192,8 @@ export default function WhatWeDoSection() {
                   </p>
 
                   <ul className={`space-y-1.5 pt-2 text-xs sm:text-sm font-sans text-charcoal-soft border-l-2 pl-4 ${pillar.ruleBorder}`}>
-                    {pillar.highlights.map((item, hIdx) => (
-                      <li key={hIdx} className="leading-relaxed">
+                    {pillar.highlights.map((item) => (
+                      <li key={item.slice(0, 32)} className="leading-relaxed">
                         {item}
                       </li>
                     ))}

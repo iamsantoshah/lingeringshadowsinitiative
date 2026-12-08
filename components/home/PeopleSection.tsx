@@ -11,8 +11,9 @@ const FOUNDERS_PREVIEW = [
     role: 'Co-Founder & Litigating Advocate',
     image: '/images/team/ujjaini-chatterji.jpg',
     note: 'Constitutional & refugee rights · Unveil Tales Untold',
-    accentBg: 'bg-rose-tint/65 border-rose/35',
-    roleColor: 'text-rose-ink',
+    accentBg: 'bg-paper-white border-blush/80',
+    washBg: 'wash-rose',
+    roleColor: 'text-blush-ink',
     bio: 'New Delhi–based human rights lawyer representing Rohingya women and children before Indian courts, arguing landmark cases including Sabera Khatoon v. Union of India. Two-time UN CSW delegate and 2026 Your Nottingham Alumni Award recipient.',
   },
   {
@@ -20,8 +21,9 @@ const FOUNDERS_PREVIEW = [
     role: 'Co-Founder, Artist & Litigating Advocate',
     image: '/images/team/mayurapriyan-thangavel.jpg',
     note: 'Strategic litigation · Fine art & bilingual theatre',
-    accentBg: 'bg-ochre-tint/70 border-ochre/40',
-    roleColor: 'text-ochre-ink',
+    accentBg: 'bg-paper-white border-butter/95',
+    washBg: 'wash-peach',
+    roleColor: 'text-peach-ink',
     bio: 'New Delhi–based advocate representing Dalit, Bahujan, tribal, Muslim, and Rohingya refugee communities. Led the CAA 2019/2024 Rules challenge before the Supreme Court; visual artist exhibited at embassies and bilingual stage actor.',
   },
 ];
@@ -31,25 +33,25 @@ const PANEL_PREVIEW = [
     name: 'Mahvish Fatima, Advocate',
     role: 'Panel Lawyer · Asylum & Habeas Corpus',
     image: '/images/team/mahvish-fatima.jpg',
-    tint: 'hover:border-terracotta/50',
+    tint: 'border-lavender/70 hover:border-lavender-periwinkle',
   },
   {
     name: 'Izeen Fatima, Advocate',
     role: 'Panel Lawyer · Forensic Law & Gender Justice',
     image: '/images/team/izeen-fatima.jpg',
-    tint: 'hover:border-lavender/55',
+    tint: 'border-blush/70 hover:border-blush-rose',
   },
   {
     name: 'Tanzeel Islam Khan, Advocate',
     role: 'Panel Lawyer · Constitutional & Tech Governance',
     image: '/images/team/tanzeel-islam-khan.jpg',
-    tint: 'hover:border-teal/55',
+    tint: 'border-dusty/70 hover:border-dusty-dark',
   },
   {
     name: 'Ms. Bisman Kaur',
     role: 'Legal Intern & Researcher · Refugee & IHL',
     image: '/images/team/bisman-kaur.jpg',
-    tint: 'hover:border-sage-dark/55',
+    tint: 'border-sage/75 hover:border-sage-forest',
   },
 ];
 
@@ -61,7 +63,7 @@ export default function PeopleSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-paper-deep">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-paper-edge">
           <div className="space-y-2.5 max-w-2xl">
             <span className="font-hand text-base text-lavender-ink block">
               Chapter V · The People Behind LSI
@@ -72,7 +74,7 @@ export default function PeopleSection() {
           </div>
           <Link
             href="/team"
-            className="inline-flex items-center gap-1.5 text-sm font-sans font-medium text-terracotta-ink hover:text-charcoal transition-colors ink-underline self-start md:self-auto"
+            className="inline-flex items-center gap-1.5 text-sm font-sans font-medium text-lavender-ink hover:text-charcoal transition-colors ink-underline self-start md:self-auto"
           >
             <span>Meet Full Team &amp; Creative Portfolios</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -84,9 +86,10 @@ export default function PeopleSection() {
           {FOUNDERS_PREVIEW.map((founder) => (
             <div
               key={founder.name}
-              className={`rounded-2xl border p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start shadow-paper ${founder.accentBg}`}
+              className={`relative rounded-2xl border p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start shadow-paper overflow-hidden ${founder.accentBg}`}
             >
-              <div className="shrink-0 mx-auto sm:mx-0">
+              <div className={`absolute -top-12 -left-12 w-56 h-56 ${founder.washBg} opacity-75 pointer-events-none`} aria-hidden="true" />
+              <div className="shrink-0 mx-auto sm:mx-0 relative z-10">
                 <div className="journal-photo-frame w-36 sm:w-40 aspect-[3/4] relative rounded-sm overflow-hidden">
                   <Image
                     src={founder.image}
@@ -97,7 +100,7 @@ export default function PeopleSection() {
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-3 relative z-10">
                 <div>
                   <span className={`font-hand text-sm block ${founder.roleColor}`}>
                     {founder.role}
@@ -138,7 +141,7 @@ export default function PeopleSection() {
               <Link
                 key={member.name}
                 href="/team"
-                className={`group p-4 rounded-xl bg-paper-parchment/60 border border-paper-edge hover:bg-paper-ivory hover:shadow-paper transition-all flex items-center gap-4 ${member.tint}`}
+                className={`group p-4 rounded-xl bg-paper-ivory border hover:bg-paper-white hover:shadow-paper transition-all flex items-center gap-4 ${member.tint}`}
               >
                 <div className="journal-photo-frame w-14 h-16 shrink-0 relative overflow-hidden rounded-sm">
                   <Image
@@ -149,7 +152,7 @@ export default function PeopleSection() {
                   />
                 </div>
                 <div>
-                  <h4 className="font-serif text-base font-medium text-charcoal group-hover:text-terracotta-dark transition-colors leading-snug">
+                  <h4 className="font-serif text-base font-medium text-charcoal group-hover:text-lavender-ink transition-colors leading-snug">
                     {member.name}
                   </h4>
                   <p className="text-xs font-sans text-umber mt-0.5 leading-snug">

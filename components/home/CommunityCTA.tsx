@@ -5,23 +5,24 @@ import { MessageCircle, Mail } from 'lucide-react';
 import { WatercolorArtwork, BotanicalDivider } from '@/components/journal/WatercolorDecor';
 
 export default function CommunityCTA() {
-  const whatsappUrl =
-    'https://wa.me/918860799513?text=Hello%20Lingering%20Shadows%20Initiative%2C%20I%20would%20like%20to%20join%20the%20community.';
+  const whatsappUrl = 'https://wa.me/918860799513?text=Hello%20Lingering%20Shadows%20Initiative%2C%20I%20would%20like%20to%20join%20the%20community.';
 
   return (
     <section className="py-24 lg:py-32 surface-creed-tint relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[520px] wash-ochre opacity-90 pointer-events-none" aria-hidden="true" />
-      <div className="absolute bottom-0 right-1/4 w-[420px] h-[300px] wash-rose pointer-events-none" aria-hidden="true" />
+      {/* Delicate Blush-Pink & Lavender Watercolor Atmosphere */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[540px] wash-rose opacity-90 pointer-events-none" aria-hidden="true" />
+      <div className="absolute top-12 left-1/4 w-[460px] h-[360px] wash-lavender opacity-85 pointer-events-none" aria-hidden="true" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
-        <span className="inline-block px-4 py-1 rounded-full bg-ochre-wash border border-ochre/45 font-hand text-base text-terracotta-ink">
+        <span className="inline-block px-4 py-1 rounded-full bg-blush-wash border border-blush/80 font-hand text-base text-blush-ink">
           Closing Page · The LSI Creed
         </span>
 
         {/* The LSI Creed */}
         <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-tight text-charcoal leading-[1.15]">
-          &ldquo;Every person is a best-seller with an unwritten story waiting to be{' '}
-          <span className="italic text-terracotta-dark font-normal underline decoration-ochre/60 decoration-2 underline-offset-4">
+          &ldquo;Every person is a best-seller with an unwritten story waiting to be
+          {' '}
+          <span className="italic text-lavender-ink font-normal underline decoration-blush decoration-2 underline-offset-4">
             honoured &amp; defended
           </span>
           .&rdquo;
@@ -31,7 +32,7 @@ export default function CommunityCTA() {
         <div className="max-w-md mx-auto aspect-[3/2] relative">
           <WatercolorArtwork
             theme="creed"
-            alt="Watercolor vignette of an open unwritten journal beside a warm brass lantern and pressed wildflowers"
+            alt="Watercolor vignette of an open unwritten journal beside a butter-yellow lantern and pressed wildflowers"
           />
         </div>
 
@@ -43,7 +44,8 @@ export default function CommunityCTA() {
             No one is without a story. Some are only denied a listener.
           </p>
           <p className="text-charcoal-soft text-sm sm:text-base leading-relaxed font-sans">
-            Write to us. We will listen. Tell us, in your own words, what you or your community are facing. Every message is received with strict confidentiality, dignity, and care.
+            Write to us. We will listen. Tell us, in your own words, what you or your community
+            are facing. Every message is received with strict confidentiality, dignity, and care.
           </p>
         </div>
 
@@ -53,7 +55,7 @@ export default function CommunityCTA() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-terracotta-dark hover:bg-terracotta-ink text-paper-ivory text-sm font-sans font-medium tracking-wide transition-colors shadow-paper"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-charcoal hover:bg-lavender-ink text-paper-white text-sm font-sans font-medium tracking-wide transition-colors shadow-paper"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Join WhatsApp Community</span>
@@ -61,7 +63,7 @@ export default function CommunityCTA() {
 
           <Link
             href="/contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-teal-dark hover:bg-teal-ink text-paper-ivory text-sm font-sans font-medium tracking-wide transition-colors shadow-sm"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-sage-forest hover:bg-sage-ink text-paper-white text-sm font-sans font-medium tracking-wide transition-colors shadow-sm"
           >
             <Mail className="w-4 h-4" />
             <span>Write To Us Directly</span>

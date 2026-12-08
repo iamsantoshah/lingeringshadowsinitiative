@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, ArrowUpRight, ChevronLeft, ChevronRight, Compass } from 'lucide-react';
+import {
+  MapPin, ArrowUpRight, ChevronLeft, ChevronRight, Compass,
+} from 'lucide-react';
 import { WatercolorArtwork } from '@/components/journal/WatercolorDecor';
 
 const POSTCARDS = [
@@ -18,7 +20,7 @@ const POSTCARDS = [
     excerpt:
       'Visiting temporary settlements along the city fringe. Documenting the lives of migrant laborers and refugees surviving in the shadow of skyscraper prosperity.',
     tags: ['Ground Report', 'Refugee Rights', 'Paralegal Aid'],
-    stampStyle: 'bg-terracotta-wash text-terracotta-ink border-terracotta/40',
+    stampStyle: 'bg-peach-wash text-peach-ink border-peach',
     accentBorder: 'border-terracotta',
   },
   {
@@ -32,8 +34,8 @@ const POSTCARDS = [
     excerpt:
       'Navigating riverine terrains and dusty district courts. Offering direct consultations before Foreigners’ Tribunals where an arbitrary spelling error risks decades in detention.',
     tags: ['Citizenship Law', 'Foreigners Tribunals', 'Field Research'],
-    stampStyle: 'bg-teal-wash text-teal-ink border-teal/40',
-    accentBorder: 'border-teal',
+    stampStyle: 'bg-sage-mint text-sage-ink border-sage',
+    accentBorder: 'border-sage-forest',
   },
   {
     id: 3,
@@ -46,8 +48,8 @@ const POSTCARDS = [
     excerpt:
       'Carrying the testimonies of stateless women and detained mothers straight into international multilateral assemblies, challenging global borders with lived truth.',
     tags: ['Multilateral', 'UN CSW', 'Feminist Justice'],
-    stampStyle: 'bg-ochre-wash text-ochre-ink border-ochre/45',
-    accentBorder: 'border-ochre',
+    stampStyle: 'bg-butter-wash text-butter-ink border-butter',
+    accentBorder: 'border-butter-dark',
   },
   {
     id: 4,
@@ -60,8 +62,8 @@ const POSTCARDS = [
     excerpt:
       'Bridging cutting-edge European and international human rights jurisprudence with trial court practice in India. Honoured with the 2026 "Your Nottingham Alumni Award".',
     tags: ['LL.M Research', 'Strategic Litigation', 'Alumni Honor'],
-    stampStyle: 'bg-lavender-wash text-lavender-ink border-lavender/45',
-    accentBorder: 'border-lavender',
+    stampStyle: 'bg-lavender-wash text-lavender-ink border-lavender-periwinkle',
+    accentBorder: 'border-lavender-periwinkle',
   },
   {
     id: 5,
@@ -74,8 +76,8 @@ const POSTCARDS = [
     excerpt:
       'Living the philosophy of backpackers. Exploring indigenous knowledge, local Dravidian history, mountain treks, and regional cuisines as exercises to explore cultures.',
     tags: ['Cuisines', 'Treks', 'Bohemian Retreat'],
-    stampStyle: 'bg-sage-wash text-sage-ink border-sage/45',
-    accentBorder: 'border-sage-dark',
+    stampStyle: 'bg-dusty-wash text-dusty-ink border-dusty',
+    accentBorder: 'border-dusty',
   },
 ];
 
@@ -92,34 +94,36 @@ export default function GlobetrottingSection() {
   };
 
   return (
-    <section className="py-20 lg:py-28 surface-dusty-tint border-b border-dusty/30 relative overflow-hidden">
-      <div className="absolute top-0 right-1/4 w-[540px] h-[380px] wash-teal pointer-events-none" aria-hidden="true" />
+    <section className="py-20 lg:py-28 surface-dusty-tint border-b border-paper-edge relative overflow-hidden">
+      <div className="absolute top-0 right-1/4 w-[540px] h-[380px] wash-dusty pointer-events-none" aria-hidden="true" />
       <div className="absolute bottom-10 left-10 w-[400px] h-[300px] wash-sage pointer-events-none" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-dusty/30">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-dusty/45">
           <div className="space-y-2.5 max-w-2xl">
-            <span className="font-hand text-base text-teal-ink inline-flex items-center gap-2">
-              <Compass className="w-4 h-4 text-teal-dark" />
+            <span className="font-hand text-base text-sage-ink inline-flex items-center gap-2">
+              <Compass className="w-4 h-4 text-sage-forest" />
               <span>Chapter IV · Globetrotting &amp; Human Rights</span>
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal leading-tight">
-              Rights have no borders,{' '}
-              <span className="italic font-normal text-teal-dark">
+              Rights have no borders,
+              {' '}
+              <span className="italic font-normal text-dusty-ink">
                 and neither do our stories.
               </span>
             </h2>
           </div>
           <p className="text-charcoal-soft text-sm sm:text-base font-sans max-w-md leading-relaxed">
-            We travel to listen: to carry the stories of marginalised communities across borders, and to bring what we learn back into law, art and public conversation.
+            We travel to listen: to carry the stories of marginalised communities across borders,
+            and to bring what we learn back into law, art and public conversation.
           </p>
         </div>
 
         {/* Illustrated Travel Map Spread + Backpacker Philosophy */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <div className="relative aspect-[16/9] w-full rounded-2xl bg-paper-ivory/85 border border-dusty/35 p-3 shadow-paper">
+            <div className="relative aspect-[16/9] w-full rounded-2xl bg-paper-white border border-dusty/50 p-3 shadow-paper">
               <WatercolorArtwork
                 theme="travel-map"
                 alt="Hand-painted vintage travel journal map illustrating routes across Delhi, Assam, Tamil Nadu, Geneva, and Nottingham"
@@ -131,14 +135,19 @@ export default function GlobetrottingSection() {
           </div>
 
           <div className="lg:col-span-6 space-y-4">
-            <span className="font-hand text-sm text-terracotta-ink block">
+            <span className="font-hand text-sm text-lavender-ink block">
               The Philosophy of Backpackers &amp; Vagabonds
             </span>
-            <blockquote className="font-serif italic text-lg sm:text-xl text-charcoal leading-relaxed border-l-2 border-teal pl-5 py-1">
-              &ldquo;LSI is the story of stories it has nurtured, the voice of the voiceless, and the face of faceless non-entities that are trapped in the binaries of statehood. Carrying forward its vision of creating a global network of passionate young lawyers, practitioners, activists, storytellers, artists, and human rights advocates, the founders of LSI live the philosophy of backpackers and vagabonds.&rdquo;
+            <blockquote className="font-serif italic text-lg sm:text-xl text-charcoal leading-relaxed border-l-2 border-sage-forest pl-5 py-1">
+              &ldquo;LSI is the story of stories it has nurtured, the voice of the voiceless, and
+              the face of faceless non-entities that are trapped in the binaries of statehood.
+              Carrying forward its vision of creating a global network of passionate young lawyers,
+              practitioners, activists, storytellers, artists, and human rights advocates, the
+              founders of LSI live the philosophy of backpackers and vagabonds.&rdquo;
             </blockquote>
             <p className="text-xs sm:text-sm font-sans text-charcoal-soft leading-relaxed">
-              Exploration through cuisines · treks · swims · art · music · heritage walks — bohemian workshops and retreats.
+              Exploration through cuisines · treks · swims · art · music · heritage walks —
+              bohemian workshops and retreats.
             </p>
           </div>
         </div>
@@ -158,9 +167,13 @@ export default function GlobetrottingSection() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-edge pb-4">
                     <div className="flex items-center gap-2 text-xs font-sans text-charcoal">
-                      <MapPin className="w-4 h-4 text-teal-dark" />
+                      <MapPin className="w-4 h-4 text-sage-forest" />
                       <span className="font-medium">{current.location}</span>
-                      <span className="text-umber">({current.coordinates})</span>
+                      <span className="text-umber">
+                        (
+                        {current.coordinates}
+                        )
+                      </span>
                     </div>
                     <span className={`px-3 py-0.5 rounded-full border font-hand text-sm ${current.stampStyle}`}>
                       {current.roman}
@@ -168,7 +181,7 @@ export default function GlobetrottingSection() {
                   </div>
 
                   <div className="space-y-2.5">
-                    <span className="font-hand text-sm text-teal-ink block">
+                    <span className="font-hand text-sm text-dusty-ink block">
                       {current.badge}
                     </span>
                     <h3 className="font-serif text-3xl sm:text-4xl font-medium text-charcoal">
@@ -178,15 +191,17 @@ export default function GlobetrottingSection() {
                       {current.theme}
                     </p>
                     <p className={`font-serif italic text-lg sm:text-xl text-charcoal leading-relaxed border-l-2 pl-4 py-1 mt-2 ${current.accentBorder}`}>
-                      &ldquo;{current.excerpt}&rdquo;
+                      &ldquo;
+                      {current.excerpt}
+                      &rdquo;
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-2 pt-2">
-                    {current.tags.map((tag, idx) => (
+                    {current.tags.map((tag) => (
                       <span
-                        key={idx}
-                        className="px-3 py-1 rounded-full bg-dusty-tint border border-dusty/25 text-xs font-sans text-charcoal"
+                        key={tag}
+                        className="px-3 py-1 rounded-full bg-paper-lilac border border-paper-edge text-xs font-sans text-charcoal"
                       >
                         {tag}
                       </span>
@@ -197,20 +212,28 @@ export default function GlobetrottingSection() {
 
               <div className="pt-6 mt-6 border-t border-paper-edge flex items-center justify-between">
                 <span className="font-hand text-sm text-umber">
-                  Dispatch {currentIndex + 1} of {POSTCARDS.length}
+                  Dispatch
+                  {' '}
+                  {currentIndex + 1}
+                  {' '}
+                  of
+                  {' '}
+                  {POSTCARDS.length}
                 </span>
 
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
                     onClick={prev}
-                    className="p-2.5 rounded-full bg-paper-parchment border border-paper-deep hover:border-teal text-charcoal transition-colors"
+                    className="p-2.5 rounded-full bg-paper-cool border border-paper-deep hover:border-lavender-periwinkle text-charcoal transition-colors"
                     aria-label="Previous dispatch"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
+                    type="button"
                     onClick={next}
-                    className="p-2.5 rounded-full bg-paper-parchment border border-paper-deep hover:border-teal text-charcoal transition-colors"
+                    className="p-2.5 rounded-full bg-paper-cool border border-paper-deep hover:border-lavender-periwinkle text-charcoal transition-colors"
                     aria-label="Next dispatch"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -230,18 +253,19 @@ export default function GlobetrottingSection() {
                 const isSelected = currentIndex === idx;
                 return (
                   <button
+                    type="button"
                     key={item.id}
                     onClick={() => setCurrentIndex(idx)}
                     className={`w-full text-left px-4 py-3.5 rounded-xl border transition-all flex items-center justify-between ${
                       isSelected
-                        ? 'bg-paper-ivory border-teal shadow-paper'
-                        : 'bg-paper-ivory/65 border-dusty/25 hover:bg-paper-ivory hover:border-teal/50'
+                        ? 'bg-paper-white border-lavender-periwinkle shadow-paper'
+                        : 'bg-paper-white/75 border-paper-edge hover:bg-paper-white hover:border-dusty'
                     }`}
                   >
                     <div>
                       <span
                         className={`font-hand text-xs block ${
-                          isSelected ? 'text-teal-ink' : 'text-umber'
+                          isSelected ? 'text-lavender-ink' : 'text-umber'
                         }`}
                       >
                         {item.roman}
@@ -252,7 +276,7 @@ export default function GlobetrottingSection() {
                     </div>
                     <ArrowUpRight
                       className={`w-4 h-4 ${
-                        isSelected ? 'text-teal-dark' : 'text-umber/60'
+                        isSelected ? 'text-lavender-ink' : 'text-umber/60'
                       }`}
                     />
                   </button>
@@ -262,7 +286,7 @@ export default function GlobetrottingSection() {
 
             <Link
               href="/globetrotting"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-teal-dark hover:bg-teal-ink text-paper-ivory text-xs font-sans font-medium tracking-wide transition-colors shadow-sm"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-sage-forest hover:bg-sage-ink text-paper-white text-xs font-sans font-medium tracking-wide transition-colors shadow-sm"
             >
               <span>Read Full Travelogue Page</span>
               <ArrowUpRight className="w-4 h-4" />

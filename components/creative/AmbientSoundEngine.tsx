@@ -19,7 +19,9 @@ export default function AmbientSoundEngine() {
             try {
               osc.stop();
               osc.disconnect();
-            } catch {}
+            } catch {
+              // Ignore already-stopped oscillator nodes
+            }
           });
           oscillatorsRef.current = [];
           setIsPlaying(false);
@@ -27,9 +29,8 @@ export default function AmbientSoundEngine() {
       }
     } else {
       try {
-        const AudioContextClass =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const AudioContextClass = window.AudioContext
+          || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         const ctx = new AudioContextClass();
         audioCtxRef.current = ctx;
 
@@ -75,48 +76,49 @@ export default function AmbientSoundEngine() {
         oscillatorsRef.current = oscs;
         masterGain.gain.setTargetAtTime(volume, ctx.currentTime, 1.2);
         setIsPlaying(true);
-      } catch (e) {
-        console.warn('AudioContext requires user gesture:', e);
+      } catch {
+        // AudioContext requires user gesture in browsers
       }
     }
   };
 
-  useEffect(() => {
-    return () => {
-      oscillatorsRef.current.forEach((osc) => {
-        try {
-          osc.stop();
-          osc.disconnect();
-        } catch {}
-      });
-      if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
-        audioCtxRef.current.close().catch(() => {});
+  useEffect(() => () => {
+    oscillatorsRef.current.forEach((osc) => {
+      try {
+        osc.stop();
+        osc.disconnect();
+      } catch {
+        // Ignore cleanup errors on already-disposed nodes
       }
-    };
+    });
+    if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
+      audioCtxRef.current.close().catch(() => {});
+    }
   }, []);
 
   return (
     <div className="fixed bottom-5 right-5 z-40 print:hidden">
       <button
+        type="button"
         onClick={toggleSound}
         aria-label={isPlaying ? 'Mute ambient reading tone' : 'Play quiet ambient reading tone'}
         title={isPlaying ? 'Mute reading ambience' : 'Quiet reading ambience'}
         className={`group flex items-center gap-2 px-3.5 py-2 rounded-full border transition-all duration-300 text-xs font-sans shadow-paper backdrop-blur-sm ${
           isPlaying
-            ? 'bg-charcoal text-paper-ivory border-terracotta/60'
-            : 'bg-paper-ivory/90 text-umber border-paper-edge hover:border-terracotta/60 hover:text-charcoal'
+            ? 'bg-charcoal text-paper-white border-lavender-periwinkle'
+            : 'bg-paper-white/95 text-umber border-lavender-periwinkle/55 hover:border-lavender-violet hover:text-charcoal'
         }`}
       >
         {isPlaying ? (
           <>
-            <Volume2 className="w-3.5 h-3.5 text-ochre" />
-            <span className="font-hand text-xs tracking-wide hidden sm:inline text-paper-ivory">
+            <Volume2 className="w-3.5 h-3.5 text-butter" />
+            <span className="font-hand text-xs tracking-wide hidden sm:inline text-paper-white">
               Ambience on
             </span>
           </>
         ) : (
           <>
-            <VolumeX className="w-3.5 h-3.5 text-umber group-hover:text-terracotta-dark transition-colors" />
+            <VolumeX className="w-3.5 h-3.5 text-umber group-hover:text-lavender-ink transition-colors" />
             <span className="font-hand text-xs tracking-wide hidden sm:inline">
               Ambience
             </span>

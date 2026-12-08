@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Compass, Feather, GraduationCap, BookOpen, ArrowUpRight, Download, ExternalLink } from 'lucide-react';
+import {
+  Compass, Feather, GraduationCap, BookOpen, ArrowUpRight, Download, ExternalLink,
+} from 'lucide-react';
 
 const SPACES = [
   {
@@ -10,9 +12,9 @@ const SPACES = [
     title: 'The Young Lawyers Network',
     subtitle: 'Dynamic Human Rights Practice',
     icon: Compass,
-    accentLabel: 'text-terracotta-ink',
-    borderTint: 'border-terracotta/30 hover:border-terracotta/65',
-    badgeBg: 'bg-terracotta-wash/80',
+    accentLabel: 'text-lavender-ink',
+    borderTint: 'border-lavender-periwinkle/55 hover:border-lavender-violet',
+    badgeBg: 'bg-lavender-wash',
     description:
       'A network of dynamic, inventive, skilled, articulate, accountable and professional human rights lawyers with exposure in the legal field and immense ambition to develop and expand human rights lawyering as a lifelong practice.',
     actionText: 'Download Proposal PDF',
@@ -26,9 +28,9 @@ const SPACES = [
     title: 'The Young Lawyers Diary',
     subtitle: 'Lived Experiences & Field Accounts',
     icon: Feather,
-    accentLabel: 'text-teal-ink',
-    borderTint: 'border-teal/30 hover:border-teal/65',
-    badgeBg: 'bg-teal-wash/80',
+    accentLabel: 'text-sage-ink',
+    borderTint: 'border-sage/70 hover:border-sage-forest',
+    badgeBg: 'bg-sage-mint',
     description:
       'A dedicated platform and blog for young lawyers to share their lived experiences from courtrooms, detention centres, rural legal aid clinics, and community visits—demystifying the psychological realities of justice work.',
     actionText: 'Explore Diary Space',
@@ -42,9 +44,9 @@ const SPACES = [
     title: 'Rising Peacock',
     subtitle: 'Educational Wing',
     icon: GraduationCap,
-    accentLabel: 'text-ochre-ink',
-    borderTint: 'border-ochre/35 hover:border-ochre-dark/65',
-    badgeBg: 'bg-ochre-wash/85',
+    accentLabel: 'text-butter-ink',
+    borderTint: 'border-butter/95 hover:border-butter-dark',
+    badgeBg: 'bg-butter-wash',
     description:
       'The educational wing of Chamber.MU and LSI that actively works towards transforming education through globally aligned learning, educator excellence, and future-ready student development across institutions.',
     actionText: 'Visit Rising Peacock',
@@ -58,9 +60,9 @@ const SPACES = [
     title: 'Virtuosity Legal',
     subtitle: 'Knowledge Partner',
     icon: BookOpen,
-    accentLabel: 'text-lavender-ink',
-    borderTint: 'border-lavender/35 hover:border-lavender-dark/65',
-    badgeBg: 'bg-lavender-wash/85',
+    accentLabel: 'text-blush-ink',
+    borderTint: 'border-blush/80 hover:border-blush-rose',
+    badgeBg: 'bg-blush-wash',
     description:
       'The Knowledge Partner to Chamber.MU and LSI, Virtuosity Legal is an independent, student-driven initiative with a clear vision: to bring clarity, authenticity, and depth to the study and practice of law.',
     actionText: 'Visit Virtuosity Legal',
@@ -74,9 +76,9 @@ export default function SpacesSection() {
   return (
     <section className="py-20 lg:py-24 surface-aged border-b border-paper-edge">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-12 border-b border-paper-deep">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-12 border-b border-paper-edge">
           <div className="space-y-2.5 max-w-2xl">
-            <span className="font-hand text-base text-terracotta-ink block">
+            <span className="font-hand text-base text-lavender-ink block">
               Chapter VI · Connected Ecosystem
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal">
@@ -94,12 +96,15 @@ export default function SpacesSection() {
             return (
               <div
                 key={space.id}
-                className={`bg-paper-ivory rounded-2xl border p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-paper hover:shadow-paper-hover ${space.borderTint}`}
+                className={`bg-paper-white rounded-2xl border p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-paper hover:shadow-paper-hover ${space.borderTint}`}
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-paper-edge pb-3">
                     <span className={`px-3 py-0.5 rounded-full font-hand text-sm ${space.badgeBg} ${space.accentLabel}`}>
-                      {space.roman} · {space.subtitle}
+                      {space.roman}
+                      {' '}
+                      ·
+                      {space.subtitle}
                     </span>
                     <Icon className={`w-4 h-4 ${space.accentLabel}`} />
                   </div>
@@ -114,7 +119,7 @@ export default function SpacesSection() {
                 </div>
 
                 <div className="pt-5 mt-6 border-t border-paper-edge flex items-center justify-between">
-                  {space.isDownload ? (
+                  {space.isDownload && (
                     <a
                       href={space.actionHref}
                       target="_blank"
@@ -124,7 +129,8 @@ export default function SpacesSection() {
                       <Download className="w-3.5 h-3.5" />
                       <span>{space.actionText}</span>
                     </a>
-                  ) : space.external ? (
+                  )}
+                  {!space.isDownload && space.external && (
                     <a
                       href={space.actionHref}
                       target="_blank"
@@ -134,7 +140,8 @@ export default function SpacesSection() {
                       <span>{space.actionText}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
-                  ) : (
+                  )}
+                  {!space.isDownload && !space.external && (
                     <Link
                       href={space.actionHref}
                       className={`inline-flex items-center gap-2 text-xs font-sans font-medium hover:text-charcoal transition-colors ink-underline ${space.accentLabel}`}

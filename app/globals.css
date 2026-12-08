@@ -3,18 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --bg-parchment: #F3EBDD;
-  --bg-aged: #ECE3D2;
-  --bg-ivory: #FAF7F0;
-  --ink-charcoal: #343B39;
-  --ink-umber: #6E6559;
-  --pigment-sage: #8FA98A;
-  --pigment-dusty: #648196;
-  --pigment-terracotta: #C06E52;
-  --pigment-ochre: #CCA049;
-  --pigment-rose: #C4847E;
-  --pigment-lavender: #9686AC;
-  --pigment-teal: #387577;
+  --bg-white: #FFFFFF;
+  --bg-ivory: #FCFBF8;
+  --bg-cool: #F8F7FA;
+  --bg-lilac: #F5F1FA;
+  --ink-plum: #3B3448;
+  --ink-muted: #6E667A;
+  --pigment-lavender: #D8C9E8;
+  --pigment-periwinkle: #B3A5D2;
+  --pigment-blush: #E8B8C6;
+  --pigment-peach: #F1D5CB;
+  --pigment-sage: #A9C8B2;
+  --pigment-forest: #648A75;
+  --pigment-butter: #F1E3A5;
+  --pigment-dusty: #A9BDCE;
+  --pigment-terracotta: #C77F70;
 }
 
 html {
@@ -25,111 +28,115 @@ html {
 }
 
 body {
-  background-color: var(--bg-parchment);
-  color: var(--ink-charcoal);
+  background-color: var(--bg-ivory);
+  color: var(--ink-plum);
   font-family: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
   overflow-x: hidden;
   position: relative;
 }
 
 ::selection {
-  background-color: rgba(192, 110, 82, 0.28);
-  color: #222826;
+  background-color: rgba(216, 201, 232, 0.55);
+  color: #2A2436;
 }
 
-/* Handmade Cotton Watercolor Paper Texture */
+/* Delicate Handmade White Cotton-Paper Texture (subtle, non-yellowing) */
 .cotton-paper-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.25;
+  opacity: 0.16;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cottonGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.42 0 0 0 0 0.37 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cottonGrain)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cottonGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.25 0 0 0 0 0.22 0 0 0 0 0.30 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cottonGrain)'/%3E%3C/svg%3E");
 }
 
-/* Distinct Watercolor-Tinted Paper Surfaces per Journal Chapter */
+/* Textured White Paper Surfaces with Selective Pastel Watercolor Atmosphere */
 .surface-parchment {
-  background-color: #F3EBDD;
+  background-color: #FCFBF8;
   background-image:
-    radial-gradient(ellipse at 14% 14%, rgba(204, 160, 73, 0.11) 0%, transparent 52%),
-    radial-gradient(ellipse at 86% 24%, rgba(100, 129, 150, 0.11) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 90%, rgba(196, 132, 126, 0.08) 0%, transparent 55%);
+    radial-gradient(ellipse at 12% 16%, rgba(216, 201, 232, 0.28) 0%, transparent 50%),
+    radial-gradient(ellipse at 86% 20%, rgba(232, 184, 198, 0.24) 0%, transparent 48%),
+    radial-gradient(ellipse at 52% 88%, rgba(241, 227, 165, 0.22) 0%, transparent 52%);
 }
 
 .surface-aged {
-  background-color: #ECE3D2;
+  background-color: #F8F7FA;
   background-image:
-    radial-gradient(ellipse at 78% 18%, rgba(204, 160, 73, 0.12) 0%, transparent 55%),
-    radial-gradient(ellipse at 18% 82%, rgba(150, 134, 172, 0.1) 0%, transparent 55%);
+    radial-gradient(ellipse at 80% 18%, rgba(216, 201, 232, 0.24) 0%, transparent 52%),
+    radial-gradient(ellipse at 18% 82%, rgba(241, 213, 203, 0.22) 0%, transparent 52%);
 }
 
 .surface-ivory {
-  background-color: #FAF7F0;
+  background-color: #FFFFFF;
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(243, 235, 221, 0.45) 0%, transparent 65%),
-    radial-gradient(ellipse at 92% 78%, rgba(196, 132, 126, 0.07) 0%, transparent 50%);
+    radial-gradient(ellipse at 50% 0%, rgba(245, 241, 250, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse at 92% 78%, rgba(232, 184, 198, 0.14) 0%, transparent 48%);
 }
 
 .surface-sage-tint {
-  background-color: #EFF3EC;
+  background-color: #FCFBF8;
   background-image:
-    radial-gradient(ellipse at 15% 20%, rgba(143, 169, 138, 0.22) 0%, transparent 55%),
-    radial-gradient(ellipse at 88% 75%, rgba(204, 160, 73, 0.12) 0%, transparent 52%),
-    radial-gradient(ellipse at 50% 100%, rgba(56, 117, 119, 0.08) 0%, transparent 50%);
+    radial-gradient(ellipse at 14% 20%, rgba(169, 200, 178, 0.26) 0%, transparent 52%),
+    radial-gradient(ellipse at 88% 24%, rgba(216, 201, 232, 0.24) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 92%, rgba(220, 235, 225, 0.3) 0%, transparent 52%);
 }
 
 .surface-dusty-tint {
-  background-color: #ECF0F1;
+  background-color: #F8F7FA;
   background-image:
-    radial-gradient(ellipse at 18% 18%, rgba(100, 129, 150, 0.2) 0%, transparent 54%),
-    radial-gradient(ellipse at 82% 28%, rgba(56, 117, 119, 0.14) 0%, transparent 52%),
-    radial-gradient(ellipse at 45% 88%, rgba(143, 169, 138, 0.14) 0%, transparent 55%);
+    radial-gradient(ellipse at 16% 18%, rgba(169, 189, 206, 0.28) 0%, transparent 52%),
+    radial-gradient(ellipse at 84% 26%, rgba(169, 200, 178, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 48% 90%, rgba(216, 201, 232, 0.24) 0%, transparent 52%);
 }
 
 .surface-archive-tint {
-  background-color: #F6F1E8;
+  background-color: #FCFBF8;
   background-image:
-    radial-gradient(ellipse at 12% 22%, rgba(196, 132, 126, 0.14) 0%, transparent 48%),
-    radial-gradient(ellipse at 88% 18%, rgba(100, 129, 150, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 55% 85%, rgba(204, 160, 73, 0.13) 0%, transparent 52%);
+    radial-gradient(ellipse at 12% 20%, rgba(232, 184, 198, 0.2) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 18%, rgba(179, 165, 210, 0.22) 0%, transparent 50%),
+    radial-gradient(ellipse at 52% 88%, rgba(220, 235, 225, 0.26) 0%, transparent 52%);
 }
 
 .surface-creed-tint {
-  background-color: #F4EAD9;
+  background-color: #FCFBF8;
   background-image:
-    radial-gradient(ellipse at 50% 42%, rgba(204, 160, 73, 0.22) 0%, rgba(196, 132, 126, 0.13) 42%, transparent 74%),
-    radial-gradient(ellipse at 16% 80%, rgba(150, 134, 172, 0.11) 0%, transparent 52%),
-    radial-gradient(ellipse at 85% 20%, rgba(192, 110, 82, 0.11) 0%, transparent 50%);
+    radial-gradient(ellipse at 50% 42%, rgba(232, 184, 198, 0.28) 0%, rgba(216, 201, 232, 0.22) 45%, transparent 74%),
+    radial-gradient(ellipse at 18% 78%, rgba(241, 213, 203, 0.24) 0%, transparent 50%),
+    radial-gradient(ellipse at 84% 22%, rgba(241, 227, 165, 0.22) 0%, transparent 48%);
 }
 
-/* Richer Layered Watercolor Wash Backdrops */
+/* Pastel Watercolor Wash Backdrops */
 .wash-terracotta {
-  background: radial-gradient(ellipse at center, rgba(192, 110, 82, 0.24) 0%, rgba(196, 132, 126, 0.11) 48%, transparent 75%);
+  background: radial-gradient(ellipse at center, rgba(199, 127, 112, 0.26) 0%, rgba(232, 184, 198, 0.14) 50%, transparent 76%);
 }
 
 .wash-sage {
-  background: radial-gradient(ellipse at center, rgba(143, 169, 138, 0.28) 0%, rgba(56, 117, 119, 0.1) 50%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(169, 200, 178, 0.34) 0%, rgba(220, 235, 225, 0.18) 52%, transparent 76%);
 }
 
 .wash-dusty {
-  background: radial-gradient(ellipse at center, rgba(100, 129, 150, 0.25) 0%, rgba(150, 134, 172, 0.11) 50%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(169, 189, 206, 0.32) 0%, rgba(179, 165, 210, 0.18) 52%, transparent 76%);
 }
 
 .wash-ochre {
-  background: radial-gradient(ellipse at center, rgba(204, 160, 73, 0.26) 0%, rgba(192, 110, 82, 0.09) 50%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(241, 227, 165, 0.4) 0%, rgba(241, 213, 203, 0.18) 52%, transparent 76%);
 }
 
 .wash-rose {
-  background: radial-gradient(ellipse at center, rgba(196, 132, 126, 0.25) 0%, rgba(150, 134, 172, 0.11) 50%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(232, 184, 198, 0.36) 0%, rgba(216, 201, 232, 0.18) 52%, transparent 76%);
 }
 
 .wash-lavender {
-  background: radial-gradient(ellipse at center, rgba(150, 134, 172, 0.24) 0%, rgba(100, 129, 150, 0.1) 50%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(216, 201, 232, 0.42) 0%, rgba(179, 165, 210, 0.18) 52%, transparent 76%);
 }
 
 .wash-teal {
-  background: radial-gradient(ellipse at center, rgba(56, 117, 119, 0.22) 0%, rgba(143, 169, 138, 0.11) 50%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(169, 200, 178, 0.34) 0%, rgba(100, 138, 117, 0.14) 52%, transparent 76%);
+}
+
+.wash-peach {
+  background: radial-gradient(ellipse at center, rgba(241, 213, 203, 0.42) 0%, rgba(241, 227, 165, 0.18) 52%, transparent 76%);
 }
 
 /* Seamless Watercolor Artwork Integration */
@@ -158,10 +165,10 @@ body {
   bottom: -2px;
   width: 100%;
   height: 1.75px;
-  background: linear-gradient(90deg, #C06E52 0%, #CCA049 55%, #387577 100%);
+  background: linear-gradient(90deg, #B3A5D2 0%, #CB9DAE 55%, #648A75 100%);
   transform: scaleX(0.38);
   transform-origin: left center;
-  opacity: 0.78;
+  opacity: 0.85;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
@@ -179,24 +186,24 @@ body {
   float: left;
   margin-top: 0.25rem;
   margin-right: 0.8rem;
-  color: #994E35;
+  color: #8580A8;
   font-weight: 500;
   font-style: italic;
 }
 
-/* Tipped-in Journal Photo Frame */
+/* Tipped-in Journal Photo Frame on Crisp White */
 .journal-photo-frame {
-  background-color: #FAF7F0;
+  background-color: #FFFFFF;
   padding: 0.55rem;
-  border: 1px solid rgba(110, 101, 89, 0.28);
-  box-shadow: 0 10px 26px -12px rgba(52, 59, 57, 0.18);
+  border: 1px solid rgba(133, 128, 168, 0.25);
+  box-shadow: 0 10px 26px -12px rgba(59, 52, 72, 0.14);
 }
 
-/* Delicate Journal Card */
+/* Clean Textured White Journal Card */
 .journal-sheet {
-  background-color: #FAF7F0;
-  border: 1px solid rgba(110, 101, 89, 0.24);
-  box-shadow: 0 10px 30px -16px rgba(52, 59, 57, 0.11);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(179, 165, 210, 0.3);
+  box-shadow: 0 10px 30px -16px rgba(59, 52, 72, 0.08);
 }
 
 /* Custom Scrollbar */
@@ -206,16 +213,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F3EBDD;
+  background: #FCFBF8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C5B8A2;
+  background: #D8C9E8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C06E52;
+  background: #8580A8;
 }
 
 /* Accessibility: Reduced motion */

@@ -7,23 +7,27 @@ export default function InteractiveCanvasNebula() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) return undefined;
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
 
     let mouseX = width / 2;
     let mouseY = height / 2;
     let targetX = mouseX;
     let targetY = mouseY;
-    let scrollY = window.scrollY;
+    let { scrollY } = window;
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -58,13 +62,13 @@ export default function InteractiveCanvasNebula() {
     const luminaries: Luminary[] = [];
     const count = 38;
     const hues = [
-      'rgba(185, 40, 21, ',   // Terracotta
-      'rgba(191, 149, 51, ',  // Ochre / Gold
-      'rgba(61, 97, 66, ',    // Sage
-      'rgba(20, 17, 19, ',    // Deep Ink
+      'rgba(185, 40, 21, ', // Terracotta
+      'rgba(191, 149, 51, ', // Ochre / Gold
+      'rgba(61, 97, 66, ', // Sage
+      'rgba(20, 17, 19, ', // Deep Ink
     ];
 
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < count; i += 1) {
       const x = Math.random() * width;
       const y = Math.random() * height;
       luminaries.push({
@@ -84,10 +88,8 @@ export default function InteractiveCanvasNebula() {
     }
 
     let animationId: number;
-    let time = 0;
 
     const render = () => {
-      time += 0.012;
       mouseX += (targetX - mouseX) * 0.045;
       mouseY += (targetY - mouseY) * 0.045;
 
@@ -100,7 +102,7 @@ export default function InteractiveCanvasNebula() {
         20,
         mouseX,
         mouseY,
-        width * 0.5
+        width * 0.5,
       );
       lightGrad.addColorStop(0, 'rgba(240, 171, 160, 0.07)');
       lightGrad.addColorStop(0.35, 'rgba(227, 203, 145, 0.035)');
@@ -111,10 +113,10 @@ export default function InteractiveCanvasNebula() {
       ctx.fillRect(0, 0, width, height);
 
       // Render Luminaries
-      for (let i = 0; i < luminaries.length; i++) {
+      for (let i = 0; i < luminaries.length; i += 1) {
         const p = luminaries[i];
         p.phase += p.frequency;
-        
+
         // Gentle organic harmonic float with subtle parallax against scroll
         const parallaxOffset = (scrollY * 0.08) / p.layer;
         p.x += Math.sin(p.phase) * 0.6 + p.vx;
@@ -145,7 +147,7 @@ export default function InteractiveCanvasNebula() {
         ctx.fill();
 
         // Connect closely linked nodes with archival hairline filament lines
-        for (let j = i + 1; j < luminaries.length; j++) {
+        for (let j = i + 1; j < luminaries.length; j += 1) {
           const p2 = luminaries[j];
           const distNodes = Math.hypot(p.x - p2.x, p.y - p2.y);
           if (distNodes < 115) {

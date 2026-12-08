@@ -62,6 +62,15 @@ export default function CustomCursor() {
 
   if (!isVisible) return null;
 
+  let ringStateClass = 'w-9 h-9 border-ink-900/30 bg-transparent';
+  if (isHovered) {
+    ringStateClass = cursorText
+      ? 'w-24 h-24 bg-terracotta-600/90 text-parchment-50 border-terracotta-500 shadow-glow-terracotta backdrop-blur-sm'
+      : 'w-14 h-14 bg-terracotta-600/20 border-terracotta-600 scale-110';
+  } else if (isClicking) {
+    ringStateClass = 'w-6 h-6 border-terracotta-600 bg-terracotta-600/30';
+  }
+
   return (
     <div className="custom-cursor fixed inset-0 pointer-events-none z-[10000]">
       {/* Central pinpoint */}
@@ -76,15 +85,7 @@ export default function CustomCursor() {
 
       {/* Trailing Aura Ring */}
       <div
-        className={`fixed top-0 left-0 rounded-full border flex items-center justify-center transition-all duration-300 ease-out -translate-x-1/2 -translate-y-1/2 ${
-          isHovered
-            ? cursorText
-              ? 'w-24 h-24 bg-terracotta-600/90 text-parchment-50 border-terracotta-500 shadow-glow-terracotta backdrop-blur-sm'
-              : 'w-14 h-14 bg-terracotta-600/20 border-terracotta-600 scale-110'
-            : isClicking
-            ? 'w-6 h-6 border-terracotta-600 bg-terracotta-600/30'
-            : 'w-9 h-9 border-ink-900/30 bg-transparent'
-        }`}
+        className={`fixed top-0 left-0 rounded-full border flex items-center justify-center transition-all duration-300 ease-out -translate-x-1/2 -translate-y-1/2 ${ringStateClass}`}
         style={{
           transform: `translate3d(${trailingPos.x}px, ${trailingPos.y}px, 0) translate(-50%, -50%)`,
         }}

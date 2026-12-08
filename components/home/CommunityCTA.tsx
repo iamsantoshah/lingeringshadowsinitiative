@@ -20,12 +20,12 @@ export default function CommunityCTA() {
 
         {/* The LSI Creed */}
         <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-tight text-charcoal leading-[1.15]">
-          &ldquo;Every person is a best-seller with an unwritten story waiting to be
+          &ldquo;Every person is a
           {' '}
           <span className="italic text-lavender-ink font-normal underline decoration-blush decoration-2 underline-offset-4">
-            honoured &amp; defended
+            best-seller
           </span>
-          .&rdquo;
+          &rdquo;
         </h2>
 
         {/* Delicate Watercolor Vignette */}
@@ -39,11 +39,16 @@ export default function CommunityCTA() {
         <BotanicalDivider variant="lotus" />
 
         {/* Invitation to Write */}
-        <div className="space-y-4 max-w-xl mx-auto">
-          <p className="font-serif italic text-xl sm:text-2xl text-charcoal">
-            No one is without a story. Some are only denied a listener.
+        <div className="space-y-4 max-w-2xl mx-auto">
+          <p className="font-serif leading-snug">
+            <span className="block text-2xl sm:text-[1.75rem] font-semibold text-charcoal-deep">
+              No one is without a story.
+            </span>
+            <span className="block mt-1 italic font-normal text-base sm:text-lg text-umber">
+              Some are only denied a listener.
+            </span>
           </p>
-          <p className="text-charcoal-soft text-sm sm:text-base leading-relaxed font-sans">
+          <p className="text-charcoal-soft text-sm sm:text-base leading-relaxed font-sans max-w-xl mx-auto">
             Write to us. We will listen. Tell us, in your own words, what you or your community
             are facing. Every message is received with strict confidentiality, dignity, and care.
           </p>

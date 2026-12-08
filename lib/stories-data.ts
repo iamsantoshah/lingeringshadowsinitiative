@@ -140,7 +140,7 @@ export const ALL_STORIES: StoryEntry[] = [
       {
         heading: 'Preserving a Pluralist Republic',
         body: [
-          'Paired with LSI’s on-ground legal clinics in Assam and Delhi NCR, this courtroom challenge forms part of the principal constitutional effort to safeguard India’s pluralist jurisprudence on nationality.',
+          'Paired with LSI’s on-ground legal clinics in Delhi NCR, this courtroom challenge forms part of the principal constitutional effort to safeguard India’s pluralist jurisprudence on nationality.',
         ],
       },
     ],
@@ -216,7 +216,7 @@ export const ALL_STORIES: StoryEntry[] = [
       'Free Speech',
       'Fraternity & Equality',
     ],
-    quote: 'Every person is a best-seller with an unwritten story waiting to be honoured & defended.',
+    quote: 'Every person is a best-seller',
     marginNote: 'Inquiries: storiesandujjaini@gmail.com · Touring schools & colleges',
     openingPassage:
       'Long before a statute is cited in a courtroom, society decides whose pain counts as real. Storytelling returns the law to its oldest human pulse: the courage to imagine another life from within.',
@@ -240,7 +240,7 @@ export const ALL_STORIES: StoryEntry[] = [
         body: [
           'Each session moves effortlessly from narration into lively, affectionate debate—inviting young students and citizens to question authority, defend dissent, and imagine kinder worlds.',
         ],
-        pullQuote: 'Every person is a best-seller with an unwritten story waiting to be honoured & defended.',
+        pullQuote: 'Every person is a best-seller',
       },
       {
         heading: 'Igniting Civic Joy',

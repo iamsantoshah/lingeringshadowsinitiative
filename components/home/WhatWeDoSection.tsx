@@ -38,7 +38,7 @@ const PILLARS: Pillar[] = [
     highlights: [
       'Sabera Khatoon v. Union of India — affirming refugee rights to healthcare and protection from indefinite detention.',
       'Constitutional challenge to CAA 2019 & 2024 Rules before the Supreme Court Bench.',
-      'Pro-bono bail and habeas corpus representations across Assam, Delhi NCR, and Tamil Nadu.',
+      'Pro-bono bail and habeas corpus representations across Delhi NCR and Tamil Nadu.',
     ],
     ctaText: 'Explore Courtroom Dockets',
     ctaHref: '/stories?filter=Litigation',

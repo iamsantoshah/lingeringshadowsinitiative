@@ -222,8 +222,6 @@ export default function Footer() {
             <span>Delhi 28°36′N 77°12′E</span>
             <span>·</span>
             <span>Coimbatore 11°00′N 76°57′E</span>
-            <span>·</span>
-            <span>Assam 26°12′N 92°56′E</span>
           </div>
         </div>
       </div>

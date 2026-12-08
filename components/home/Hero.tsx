@@ -90,7 +90,7 @@ export default function Hero() {
             <div className="pt-6 border-t border-paper-edge flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-sans text-umber">
               <span className="text-sage-ink font-medium">1,500 families defended across India</span>
               <span className="text-paper-deep">·</span>
-              <span>New Delhi · Coimbatore · Assam</span>
+              <span>New Delhi · Coimbatore</span>
               <span className="text-paper-deep">·</span>
               <Link href="/about" className="text-lavender-ink font-medium hover:underline">
                 About LSI

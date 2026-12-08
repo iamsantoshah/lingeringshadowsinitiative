@@ -35,9 +35,10 @@ export default function ContactPage() {
         washSecondaryClass="wash-lavender"
         title={(
           <>
-            No one is without a story.
-            {' '}
-            <span className="italic font-normal text-lavender-ink block sm:inline">
+            <span className="font-semibold text-charcoal-deep">
+              No one is without a story.
+            </span>
+            <span className="italic font-normal text-xl sm:text-2xl text-umber tracking-normal leading-snug block mt-2.5">
               Some are only denied a listener.
             </span>
           </>

@@ -319,7 +319,7 @@ export default function Navbar() {
           {/* Footer Note inside Index */}
           <div className="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-sans text-umber border-t border-paper-edge pt-4">
             <span>The eccentric soul of Chamber.MU · Registered Trust (2022)</span>
-            <span>New Delhi · Coimbatore · Assam</span>
+            <span>New Delhi · Coimbatore</span>
           </div>
         </div>
       )}

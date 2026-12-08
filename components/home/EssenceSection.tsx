@@ -65,11 +65,6 @@ export default function EssenceSection() {
                     Refugee shelters, informal worker bastis &amp; municipal defense.
                   </li>
                   <li>
-                    <strong className="font-medium text-charcoal">Assam Border Districts:</strong>
-                    {' '}
-                    Riverine terrain legal clinics &amp; Foreigners Tribunal representation.
-                  </li>
-                  <li>
                     <strong className="font-medium text-charcoal">Tamil Nadu Clinics:</strong>
                     {' '}
                     Grassroots paralegal advocacy, worker consultations &amp; Dravidian walks.
@@ -114,7 +109,7 @@ export default function EssenceSection() {
               regularly visit the communities of migrant workers and refugees, record their
               stories and narrative for publication in various mediums. Extensive legal
               consultations, representations, and training are provided to workers, women, and
-              refugees living in Delhi NCR, Assam and Tamil Nadu.
+              refugees living in Delhi NCR and Tamil Nadu.
             </p>
 
             <BotanicalDivider variant="olive" className="!justify-start py-2" />

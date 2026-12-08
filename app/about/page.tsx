@@ -92,7 +92,7 @@ const MANIFESTATIONS = [
   {
     num: '02',
     title: 'Para-Legal Advisory Forums',
-    desc: 'Direct on-ground legal clinics in marginalized settlements across Delhi NCR, Assam, and Tamil Nadu.',
+    desc: 'Direct on-ground legal clinics in marginalized settlements across Delhi NCR and Tamil Nadu.',
     tint: 'border-sage/70 bg-sage-mint/45',
     numColor: 'text-sage-ink',
   },
@@ -243,7 +243,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <span className="text-sage-ink font-medium">1,500 families supported across India</span>
             <span className="text-paper-deep" aria-hidden="true">·</span>
-            <span>Delhi NCR · Assam · Tamil Nadu</span>
+            <span>Delhi NCR · Tamil Nadu</span>
             <span className="text-paper-deep" aria-hidden="true">·</span>
             <span>The eccentric soul of Chamber.MU</span>
           </div>
@@ -312,11 +312,6 @@ export default function AboutPage() {
                     Refugee shelters, informal worker bastis, and municipal defense.
                   </li>
                   <li>
-                    <strong className="font-medium text-charcoal">Assam Districts:</strong>
-                    {' '}
-                    Riverine terrain legal clinics &amp; Foreigners’ Tribunal advocacy.
-                  </li>
-                  <li>
                     <strong className="font-medium text-charcoal">Tamil Nadu Clinics:</strong>
                     {' '}
                     Grassroots paralegal advocacy, worker consultations &amp; cultural walks.
@@ -364,7 +359,7 @@ export default function AboutPage() {
 
               <p>
                 The team of advocates also provides extensive legal consultations, representations
-                and training, to the workers, women and refugees living in Delhi NCR, Assam and
+                and training, to the workers, women and refugees living in Delhi NCR and
                 Tamil Nadu, which impacts 1,500 families across India.
               </p>
 
@@ -516,12 +511,12 @@ export default function AboutPage() {
           </span>
 
           <h2 className="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-charcoal leading-[1.16]">
-            &ldquo;Every person is a best-seller with an unwritten story waiting to be
+            &ldquo;Every person is a
             {' '}
             <span className="italic text-lavender-ink font-normal underline decoration-blush decoration-2 underline-offset-4">
-              honoured &amp; defended
+              best-seller
             </span>
-            .&rdquo;
+            &rdquo;
           </h2>
 
           <div className="max-w-md mx-auto aspect-[3/2] relative">

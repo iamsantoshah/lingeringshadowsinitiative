@@ -19,37 +19,28 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Literary Title & Opening Passage */}
           <div className="lg:col-span-6 space-y-7 relative z-10">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-lavender-wash border border-lavender/70">
-                <span className="w-2 h-2 rounded-full bg-blush-rose" />
-                <span className="font-hand text-sm sm:text-base text-lavender-ink tracking-wide">
-                  Journal Folio I · Registered Trust, est. 2022
-                </span>
-              </div>
-
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-medium tracking-tight text-charcoal leading-[1.04]">
-                Where the lingering
-                {' '}
-                <span className="italic text-lavender-ink font-normal relative inline-block">
-                  shadows
-                  <svg
-                    viewBox="0 0 180 14"
-                    fill="none"
-                    className="w-full h-3.5 absolute -bottom-1 left-0 text-blush pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 9C45 4 115 3 177 8"
-                      stroke="currentColor"
-                      strokeWidth="2.8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-                {' '}
-                meet the light.
-              </h1>
-            </div>
+            <h1 className="pt-[46px] sm:pt-[50px] font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-medium tracking-tight text-charcoal leading-[1.04]">
+              Where the lingering
+              {' '}
+              <span className="italic text-lavender-ink font-normal relative inline-block">
+                shadows
+                <svg
+                  viewBox="0 0 180 14"
+                  fill="none"
+                  className="w-full h-3.5 absolute -bottom-1 left-0 text-blush pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 9C45 4 115 3 177 8"
+                    stroke="currentColor"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              {' '}
+              meet the light.
+            </h1>
 
             <p className="text-charcoal-soft text-base sm:text-lg leading-relaxed max-w-xl font-sans">
               A frontline program to amplify the voices of disenfranchised and marginalised social
